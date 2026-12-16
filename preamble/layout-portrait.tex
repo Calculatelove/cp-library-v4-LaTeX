@@ -45,15 +45,22 @@
 
 % 目录
 \input{preamble/shared/toc.tex}
-\renewcommand{\cfttoctitlefont}{\hfill\sffamily\bfseries\fontsize{22}{28}\selectfont}
-\renewcommand{\cftaftertoctitle}{\hfill}
-\setlength{\cftaftertoctitleskip}{16pt}
-\AddToHook{cmd/tableofcontents/before}{\global\BookTOCPreviousLevel=0}
+\makeatletter
+\renewcommand{\tableofcontents}{%
+  \clearpage
+  \thispagestyle{plain}%
+  \markboth{\contentsname}{}%
+  \global\BookTOCPreviousLevel=0
+  {\centering\sffamily\bfseries\fontsize{22}{28}\selectfont\contentsname\par}%
+  \nobreak\vspace{16pt}%
+  \@starttoc{toc}%
+}
+\makeatother
 
 % 页眉页脚（正文页显示当前一级标题，页码居中；章首页无页眉）
 \pagestyle{fancy}
 \fancyhf{}
-\fancyhead[L]{\sffamily\fontsize{8}{10}\selectfont\color{BookMuted}\nouppercase{\leftmark}}
+\fancyhead[L]{\sffamily\fontsize{8}{10}\selectfont\color{BookMuted}\leftmark}
 \fancyfoot[C]{\sffamily\fontsize{8}{10}\selectfont\color{BookMuted}\thepage}
 \renewcommand{\headrulewidth}{0pt}
 \renewcommand{\footrulewidth}{0pt}

@@ -1,6 +1,5 @@
-% 两版共用的标题编号、目录条目与书签设置，由各版布局在设置字号之后 \input。
-% 目录标题及目录前后的分页由各版负责：竖版用 tocloft 的标题设置，横版见 shared/twocolumn.tex。
-% 每次排目录前须把 \BookTOCPreviousLevel 清零：竖版在布局中挂钩，横版在重定义的 \tableofcontents 中清零。
+% 两版共用的标题编号、目录条目与书签设置，由各版布局在载入字体之后 \input。
+% 目录标题、前后分页及重设 \BookTOCPreviousLevel=0 由各版布局的 \tableofcontents 负责。
 
 % 保留原文的 0xPQ 编号：只关闭章节标题的自动编号。
 \setcounter{secnumdepth}{-1}
@@ -9,7 +8,7 @@
 \setcounter{tocdepth}{3}
 \hypersetup{bookmarksdepth=5,bookmarksopen=true,bookmarksopenlevel=1}
 \renewcommand{\contentsname}{目录}
-% 方案 A：一级沿用苹方 Semibold；二三级沿用正文宋体与 Latin Modern Roman。
+% 一级沿用苹方 Semibold；二三级沿用正文宋体与 Latin Modern Roman。
 \newlength{\BookTOCUnit}
 \settowidth{\BookTOCUnit}{\normalfont\fontsize{10}{15}\selectfont 中}
 % 每条目录装入完整段落盒：续行保持本级缩进，页码固定在末行右端。

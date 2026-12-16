@@ -6,10 +6,10 @@
 
 | 文件或目录 | 职责 |
 | --- | --- |
-| `packages.tex` | 加载宏包并维护加载顺序：中文、OpenType 数学、图片、颜色、删除线、页面、标题、页眉、列表、目录、minted、tcolorbox 与超链接 |
+| `packages.tex` | 加载宏包并维护加载顺序：中文、OpenType 数学、图片、颜色、删除线、页面、标题、页眉、列表、minted、tcolorbox 与超链接 |
 | `layout-portrait.tex` | 竖版参数，以及一级标题前分页、页眉取当前一级标题、目录标题居中等竖版专用的做法 |
-| `layout-landscape.tex` | 横版参数；双栏机制由 `shared/twocolumn.tex` 提供 |
-| `shared/` | 两版复用的实现：字体、配色、段落与列表、目录条目、双栏机制（仅横版载入）、代码样式与扉页，见其 README |
+| `layout-landscape.tex` | 横版参数，以及启动双栏、通栏目录标题、页顶所在章页眉、图片按栏宽解释 `\textwidth` 等横版专用的做法 |
+| `shared/` | 两版复用的实现：字体、配色、段落与列表、目录条目、代码样式与扉页，见其 README |
 | `mystyle.tex` | 四个自定义接口，见下文 |
 | `fonts/` | 项目内的单色符号字体及其许可，见其 README |
 | `tests/` | 排版样张与目视检查方法，见其 README |
@@ -62,7 +62,7 @@
 - 分隔线（用户确认）：横线按正常行距排在上一行之后，下方另加留白，使上下文字到横线的视觉距离接近。未采用上下各加一整行的做法：实际留白比二级标题上方还大（`mystyle.tex`）。
 - 目录：显示到三级；书签到五级，初始只显示一级（二至五级闭合）。一级用苹方 Semibold；二、三级用宋体配 Latin Modern Roman，带点线；缩进随层级递增，并按中文字宽度计算；父条目不与首个子条目分开（`shared/toc.tex`）。
 - 正文外部链接使用灰蓝色（用户确认）；目录与扉页链接保留原有外观（`shared/colors.tex`、`shared/titlepage.tex`）。
-- 双栏：保留较宽松的 `emergencystretch`，取值理由见 `layout-landscape.tex` 的注释；页眉显示页顶所在的章；`\textwidth` 按当前栏宽解释（`layout-landscape.tex`、`shared/twocolumn.tex`）。
+- 双栏：保留较宽松的 `emergencystretch`，取值理由见 `layout-landscape.tex` 的注释；页眉显示页顶所在的章；`\textwidth` 按当前栏宽解释（`layout-landscape.tex`）。
 - 扉页（用户确认）：两版保留同字号、同间距的居中标题区，配图区尺寸与作者到配图的间距统一，仅以外围留白适应纸张方向，使书名与配图的视觉分量一致。提交信息为眉题式三行，不用“·”串联；横版居中竖排（`shared/titlepage.tex`、`layout-<版本>.tex`）。
 - 提交哈希链接（用户确认）：入口用 `\RepositoryURL` 给出仓库地址时，扉页的短哈希链接到 `<仓库地址>/commit/<短哈希>`；只有哈希可点，外观不变，有未提交修改时也链接，不写地址则不加链接。不另输出完整哈希：短哈希已能定位提交（详见 `shared/titlepage.tex` 的注释）。
 - 仓库地址行（用户确认）：设了 `\RepositoryURL` 时，底部信息区首行为 Nerd Fonts 的 GitHub 标志 `oct-mark_github`（U+F408，GitHub 官方 Octicons 中的圆形标志）加去掉 `https://` 的地址，与日期同用等宽字体和次要灰，整行链接到仓库；标志与地址作为整体居中，不向左悬挂。没有提交信息时只显示这一行（等宽与不悬挂的理由见 `shared/titlepage.tex` 的注释）。

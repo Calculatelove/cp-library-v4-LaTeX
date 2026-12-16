@@ -43,9 +43,80 @@
 \titlespacing*{\subparagraph}{0pt}{4pt}{2pt}
 \setlength{\columnsep}{8mm}
 
-% 目录与双栏机制
+% 双栏、目录、页眉与图片宽度
+% 入口无排版选项；启动标准双栏输出，章节自然连续，不平衡章末。
+\AddToHook{begindocument/end}{\twocolumn}
+
 \input{preamble/shared/toc.tex}
-\input{preamble/shared/twocolumn.tex}
+\makeatletter
+% 标准双栏的可选通栏头只用于目录首张；条目仍按栏自然流动。
+\renewcommand{\tableofcontents}{%
+  \global\BookTOCPreviousLevel=0
+  \twocolumn[{%
+    \centering\sffamily\bfseries\fontsize{22}{28}\selectfont
+    \contentsname\par\vspace{16pt}%
+  }]%
+  \@starttoc{toc}%
+  \clearpage
+}
+
+% 页眉显示页顶所在的一级标题（用户确认）：
+% 本页没有新章，或新章不在左栏顶端时，取页首延续的章（TopMark）；
+% 本页第一个新章恰好位于左栏顶端时，取该章。章节连续排版，
+% 一页可含多章，不能沿用竖版取本页最后标记的 \leftmark。
+% 位置由标题文字内的 \pdfsavepos 记录，需两轮编译；run.sh 至少两轮。
+\NewMarkClass{book-chapter}
+\newcounter{BookChapter}
+\AddToHook{cmd/section/before}{\stepcounter{BookChapter}}
+% 置于标题文字内部，保证位置与标题同在一栏，不会因断页与标题分离。
+\newcommand{\BookChapterAnchor}[1]{%
+  \leavevmode\pdfsavepos
+  \RecordProperties{BookChapter@\the\value{BookChapter}}{xpos,ypos}#1}
+\newdimen\BookChapterTopLimit
+\newcommand{\BookHeaderChapter}{%
+  \begingroup
+  \edef\BookTop{\TopMark{book-chapter}}%
+  \edef\BookFirst{\FirstMark{book-chapter}}%
+  \let\BookShown\BookTop
+  \ifx\BookTop\BookFirst\else
+    \ifx\BookTop\@empty\let\BookShown\BookFirst\fi
+    % 左栏顶端标题的基线距版心顶约一个 topskip；留 20pt 容差，
+    % 上方哪怕只有一行正文，标题基线也会再低约 30pt。
+    \BookChapterTopLimit=\dimexpr\paperheight-1in-\voffset-\topmargin
+      -\headheight-\headsep-\topskip-20pt\relax
+    \ifdim\RefProperty{BookChapter@\BookFirst}{xpos}sp<.5\paperwidth
+      \ifdim\RefProperty{BookChapter@\BookFirst}{ypos}sp>\BookChapterTopLimit
+        \let\BookShown\BookFirst
+      \fi
+    \fi
+  \fi
+  \ifx\BookShown\@empty\else
+    \csname BookChapterName@\BookShown\endcsname
+  \fi
+  \endgroup}
+\makeatother
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\fontsize{8}{10}\selectfont\color{BookMuted}\BookHeaderChapter}
+\fancyfoot[C]{\sffamily\fontsize{8}{10}\selectfont\color{BookMuted}\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+\renewcommand{\sectionmark}[1]{%
+  \expandafter\gdef\csname BookChapterName@\the\value{BookChapter}\endcsname{#1}%
+  \InsertMark{book-chapter}{\the\value{BookChapter}}}
+
+% 双栏图片按当前容器计算正文宽度；保持原路径、可选参数和长宽比。
+% 用户已批准：正文中 \textwidth 的比例（如 0.8\textwidth、0.6\textwidth）按当前栏宽解释。
+% 局部分组避免改变双栏输出的整页 textwidth。
+\NewCommandCopy{\BookIncludeGraphics}{\includegraphics}
+\RenewDocumentCommand{\includegraphics}{s O{} m}{%
+  \begingroup
+  \setlength{\textwidth}{\linewidth}%
+  \IfBooleanTF{#1}
+    {\BookIncludeGraphics*[#2]{#3}}
+    {\BookIncludeGraphics[#2]{#3}}%
+  \endgroup
+}
 
 % 代码与扉页
 \input{preamble/shared/code.tex}
