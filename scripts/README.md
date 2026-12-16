@@ -1,6 +1,6 @@
 # 脚本
 
-本目录存放构建与检查用的工具脚本，从任意工作目录运行都以项目根目录解析路径。工具的单元测试在 `tests/`；导言区样张在 `preamble/tests/`。根目录 `run.sh`、网页 `site/` 与 Pages 部署的说明也写在本文件。
+本目录存放构建与检查用的工具脚本，统一从项目根目录运行。工具的单元测试在 `tests/`；导言区样张在 `preamble/tests/`。根目录 `run.sh`、网页 `site/` 与 Pages 部署的说明也写在本文件。
 
 | 文件 | 用途 |
 | --- | --- |
@@ -28,12 +28,11 @@ scripts/check.sh --full   # 另编译常用样张并检查日志
 ./run.sh landscape
 ./run.sh code
 ./run.sh all
-./run.sh --help
 ```
 
 - 最终 PDF 为 `build/main-<版本>.pdf`，辅助文件与 minted 缓存保留在 `build/<版本>/`，按版本隔离。根目录 `build/` 被 Git 忽略；PDF 由用户在提交后编译，发布到 GitHub Release。
 - `code` 与 `all` 先运行 `generate-code.py` 生成代码版入口，生成失败则不启动编译。`all` 按竖版、横版、代码版依次构建，遇到失败停止。
-- 每个版本编译前调用 `commit-info.sh`，把提交信息写入 `build/<版本>/main-<版本>.commit` 供扉页读取；不在 Git 仓库中时不生成，`build/` 以外有未提交修改时在终端提示。
+- 编译前调用 `commit-info.sh`，把提交信息写入 `build/<版本>/main-<版本>.commit` 供扉页读取；不在 Git 仓库中或尚无提交时不生成，`build/` 以外有未提交修改时在终端提示。
 - 编译由 `xelatex-converge.sh` 完成，结束时打印末轮警告汇总；完整日志保留在各版本输出目录的 `.log` 文件中。
 - 收敛并生成非空 PDF 后，将 PDF 移到 `build/` 顶层并替换同名成品；编译失败时返回非零，保留上一次成功的顶层 PDF。成功或失败均保留本版辅助文件、日志、提交信息文件与 minted 缓存（用户确认：减少重复构建耗时并方便排查警告）。产物均被 Git 忽略。
 - 旧的 `.aux`、`.toc` 可能引用已删除或改名的宏，导致首轮编译报错；遇到这种情况，删除受影响的 `build/<版本>/` 后重新构建。升级 minted、Pygments 或 TeX Live 后的缓存清理见 `preamble/AGENTS.md`。
@@ -92,7 +91,7 @@ bash scripts/commit-info.sh
 python3 -B scripts/tests/test_commit_info.py
 ```
 
-输出四行：提交日期（按提交自身的时区，`YYYY-MM-DD`）、短哈希、提交说明首行、`clean` 或 `dirty`。取最新提交（HEAD），只改 `build/` 的提交同样计入；`build/` 以外有未提交修改（含未跟踪文件）时为 `dirty`（用户要求）。不在 Git 仓库中、找不到 git 或尚无提交时不输出内容，在标准错误说明原因并返回 0，扉页随之省略提交信息。根目录 `run.sh` 在每个版本编译前调用它，写入 `build/<版本>/main-<版本>.commit`，每次构建时重新生成，成功后随辅助文件保留；读取与排版见 `preamble/shared/titlepage.tex`。
+输出四行：提交日期（按提交自身的时区，`YYYY-MM-DD`）、短哈希、提交说明首行、`clean` 或 `dirty`。取最新提交（HEAD），只改 `build/` 的提交同样计入；`build/` 以外有未提交修改（含未跟踪文件）时为 `dirty`（用户要求）。不在 Git 仓库中或尚无提交时不输出内容并返回 0，扉页随之省略提交信息。根目录 `run.sh` 在构建前调用它，写入 `build/<版本>/main-<版本>.commit`，每次构建时重新生成，成功后随辅助文件保留；读取与排版见 `preamble/shared/titlepage.tex`。
 
 提交说明原样输出，不做 TeX 转义；扉页按原样逐行读取。
 
@@ -104,13 +103,13 @@ python3 -B scripts/tests/test_commit_info.py
 bash scripts/xelatex-converge.sh [--quiet] [--strict] <tex 文件> <输出目录>
 ```
 
-- 两个路径都相对于项目根目录；脚本先回到项目根目录再编译。
+- 两个路径都相对于项目根目录。
 - 自动重复编译（至少两轮、最多八轮）直到目录与交叉引用稳定；未能收敛或没有生成有效 PDF 时失败。
 - 默认把 XeLaTeX 输出直接打印到终端，并逐轮提示（根目录 `run.sh` 使用）。`--quiet` 把输出写入 `<输出目录>/<文件名>-console.txt`，失败时显示日志末尾（样张使用）。
 - `--strict` 在收敛后检查日志，有缺字、Overfull、字体替换或页眉高度不足时失败（样张使用；整书有已知的 Overfull，不用此项）。
-- 收敛后汇总末轮日志的警告；`--quiet` 只显示非零项。
+- 收敛后汇总末轮日志的警告。
 - 只编译、不清理：失败时辅助文件与日志都保留在输出目录。需要清理时手动删除对应输出目录。
-- 使用默认的受限 shell escape；返回 0 表示成功，1 表示编译失败、达到编译轮数上限仍未收敛、PDF 为空或严格检查不通过，2 表示用法错误或源文件不存在。
+- 使用默认的受限 shell escape；失败时返回非零。
 
 ## 修改须知
 

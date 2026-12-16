@@ -44,20 +44,18 @@ class CommitInfoTests(unittest.TestCase):
         return self.git('rev-parse', '--short', 'HEAD')
 
     def info(self):
-        result = subprocess.run(['bash', str(self.root / 'scripts/commit-info.sh')], env=self.env,
-                                capture_output=True, text=True, check=True)
+        result = subprocess.run(['bash', str(self.root / 'scripts/commit-info.sh')], cwd=self.root,
+                                env=self.env, capture_output=True, text=True, check=True)
         return result.stdout.splitlines(), result.stderr
 
     def test_outside_repository_prints_nothing(self):
-        lines, err = self.info()
+        lines, _ = self.info()
         self.assertEqual(lines, [])
-        self.assertIn('未找到 Git 仓库', err)
 
     def test_repository_without_commits_prints_nothing(self):
         self.git('init', '-q')
-        lines, err = self.info()
+        lines, _ = self.info()
         self.assertEqual(lines, [])
-        self.assertIn('尚无提交', err)
 
     def test_commit_timezone_and_raw_subject(self):
         self.git('init', '-q')
