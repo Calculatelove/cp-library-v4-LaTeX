@@ -27,6 +27,6 @@
 
 - 扉页：`\TitlePageSetup{title=…, english=…, author=…, image=…, stamp=…, image-width=…, image-height=…}`。前五项是以纸张中心为原点的纵向位置（书名、英文书名、作者的基线，配图区中心，底部信息区底边），后两项是配图区尺寸。各版布局应给齐 7 项，缺项不一定报错（如配图区宽高缺失时配图会缩成一点）；纵向位置按原文交给 TikZ，宽高经 `\setlength` 设置，都不预先换算。
 - 代码字号默认值见 `code.tex`；某版要不同时，在载入 `code.tex` 之后用 `\setminted{fontsize=…}` 覆盖。
-- 代码卡片与引用块的前后距：各版布局在载入 `text.tex` 后设定 `\BookBoxBeforeSkip`、`\BookBoxAfterSkip`，由 `text.tex` 的 `book-box-spacing` 样式使用。两种盒子以 `book-box-spacing/.try` 引用，未设置该样式时沿用 tcolorbox 默认前后距。
+- 代码卡片与引用块的前后距：各版布局在载入 `text.tex` 后调用 `\BookSetBoxSpacing{前距}{后距}` 定义 `book-box-spacing` 样式，供代码卡片与引用块使用。
 - 横版须在 `\titleformat{\section}` 的标题文字处调用 `\BookChapterAnchor`，页眉据此判断页顶所在的章。
 - 目录字号与点线、代码配色、页眉字号等目前两版相同，直接共用。某版需要不同时，再增加参数或在该版布局中覆盖。

@@ -6,7 +6,7 @@
 
 | 文件或目录 | 职责 |
 | --- | --- |
-| `packages.tex` | 加载宏包并维护加载顺序：中文、OpenType 数学、图片、颜色、删除线、页面与分栏、标题、页眉、列表、目录、minted、tcolorbox 与超链接 |
+| `packages.tex` | 加载宏包并维护加载顺序：中文、OpenType 数学、图片、颜色、删除线、页面、标题、页眉、列表、目录、minted、tcolorbox 与超链接 |
 | `layout-portrait.tex` | 竖版参数，以及一级标题前分页、页眉取当前一级标题、目录标题居中等竖版专用的做法 |
 | `layout-landscape.tex` | 横版参数；双栏机制由 `shared/twocolumn.tex` 提供 |
 | `shared/` | 两版复用的实现：字体、配色、段落与列表、目录条目、双栏机制（仅横版载入）、代码样式与扉页，见其 README |

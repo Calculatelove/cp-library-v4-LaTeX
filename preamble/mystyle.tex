@@ -1,5 +1,4 @@
-% 与 HTML <mark> 相同的纯黄底色；零内边距，不改变短语尺寸。
-% \colorbox 把短语作为不可拆分的行内盒子，局部分组防止间距设置外泄。
+% 行内纯黄高亮（无额外内边距，不可拆行）。
 \newcommand{\Highlight}[1]{%
   \begingroup
   \setlength{\fboxsep}{0pt}%
@@ -7,31 +6,26 @@
   \endgroup
 }
 
-% 卡片外观、默认文件名与行号见 shared/code-card.tex。
+% 代码卡片（实现见 shared/code-card.tex）。
 \NewDocumentCommand{\InputCode}{o m m}{\BookInputCode{#1}{#2}{#3}}
 
-% 可跨页的引用块：浅灰背景、左侧深灰竖线，无其余边框。
+% 可跨页引用块：浅灰背景、左侧深灰竖线。
 \definecolor{QuoteBlockBackground}{HTML}{F7F7F7}
 \definecolor{QuoteBlockRule}{HTML}{777777}
 \newtcolorbox{quoteblock}{
   enhanced,
   breakable,
-  % 保留所在版式的段间距与首行缩进，避免默认 parbox 将其清零。
   parbox=false,
   colback=QuoteBlockBackground,
   boxrule=0pt,
   borderline west={2pt}{0pt}{QuoteBlockRule},
   arc=0pt,
   boxsep=0pt,
-  % 左竖线外侧至正文约一个中文字宽，包含竖线自身的厚度。
   left=\ccwd,right=2mm,top=2mm,bottom=2mm,
-  % 前后距与代码卡片相同，由各版设定；未设置时沿用 tcolorbox 的默认前后距。
-  book-box-spacing/.try
+  book-box-spacing
 }
 
-% Markdown 水平分隔线：按当前容器的 \linewidth 排版，不改变分页。
-% 横线按正常行距排在上一行之后，下方另加 0.4 倍行距，补足下一行汉字的字面高度；
-% 横线与上下两行文字的字面因此各隔约一行（用户确认）。
+% 水平分隔线：下方加 0.4 倍行距，补足下一行汉字的字面高度（用户确认）。
 \definecolor{SeparatorRule}{HTML}{A0A0A0}
 \NewDocumentCommand{\Separator}{}{%
   \par
