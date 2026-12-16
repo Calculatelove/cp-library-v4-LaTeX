@@ -50,10 +50,16 @@ class GeneratorTests(unittest.TestCase):
 \InputCode{cpp}{not-a-reference}
 \end{minted}
 '''
-        events = list(g.scan(source, 'fixture'))
-        self.assertEqual([e[0] for e in events], ['heading', 'heading', 'inline'])
-        self.assertIn('// 100% unchanged', events[-1][2])
-        self.assertEqual(events[0][2], r'\section{章 \textbf{嵌套}}')
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / 'fixture.tex').write_text(source, encoding='utf-8')
+            lines, refs, files, inline = g.extract_chapter(root, 'fixture.tex')
+        non_empty = [line for line in lines if line]
+        self.assertEqual(len(non_empty), 3)
+        self.assertEqual(non_empty[0], r'\section{章 \textbf{嵌套}}')
+        self.assertEqual(non_empty[1], r'\subsection[短标题]{长标题}')
+        self.assertIn('// 100% unchanged', non_empty[2])
+        self.assertEqual((refs, files, inline), (set(), 0, 1))
 
     def test_pruning_order_and_missing_reference(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -66,10 +72,10 @@ class GeneratorTests(unittest.TestCase):
 \InputCode[标题 {含括号}]{cpp}{contents/a b.cpp}
 \subsection{末尾空分支}
 '''})
-            result, counts, _ = g.generate(root)
+            result, files, inline, _ = g.generate(root)
             self.assertNotIn('空分支', result)
             self.assertLess(result.index(r'\section{章}'), result.index(r'\subsection{有效分支}'))
-            self.assertEqual(counts[0][1:], (1, 0))
+            self.assertEqual((files, inline), (1, 0))
             (root / 'contents/a b.cpp').unlink()
             with self.assertRaisesRegex(ValueError, '文件不存在'):
                 g.generate(root)
@@ -77,8 +83,11 @@ class GeneratorTests(unittest.TestCase):
     def test_malformed_and_unsupported(self):
         for source in [r'\section{unclosed', r'\begin{minted}{cpp}',
                        r'\inputminted{cpp}{x}', r'\section*{x}']:
-            with self.subTest(source=source), self.assertRaises(ValueError):
-                list(g.scan(source, 'fixture'))
+            with self.subTest(source=source), tempfile.TemporaryDirectory() as tmp:
+                root = Path(tmp)
+                (root / 'fixture.tex').write_text(source + '\n', encoding='utf-8')
+                with self.assertRaises(ValueError):
+                    g.extract_chapter(root, 'fixture.tex')
 
     def test_three_transformations(self):
         """只换布局一行、在导言区末尾加版本标记、把章节引用换成代码；其余内容原样沿用。"""
@@ -88,7 +97,7 @@ class GeneratorTests(unittest.TestCase):
             root = self.make_root(tmp, entry, {
                 'contents/0x11 a.tex': '\\section{甲}\n正文不收录。\n\\begin{minted}{cpp}\nint a;\n\\end{minted}\n',
                 'contents/0x12 b.tex': '\\section{乙}\n没有代码的章节整章省略。\n'})
-            result, _, _ = g.generate(root)
+            result, _, _, _ = g.generate(root)
         expected = '\n'.join([
             g.HEADER,
             r'\documentclass{article}', '',
@@ -109,7 +118,7 @@ class GeneratorTests(unittest.TestCase):
             root = self.make_root(tmp, entry, {
                 'contents/0x11 a.tex': '\\section{甲}\n\n\n正文不收录。\n' + code + '\n',
                 'contents/0x12 b.tex': '\\section{乙}\n没有代码的章节整章省略。\n'})
-            result, _, _ = g.generate(root)
+            result, _, _, _ = g.generate(root)
         self.assertEqual(result.count(code), 1)
         for outside in result.split(code):
             self.assertNotIn('\n\n\n', outside)
@@ -141,18 +150,25 @@ class GeneratorTests(unittest.TestCase):
                     g.generate(self.make_root(tmp, entry, chapter))
 
     def test_real_content_exact_order_and_bytes(self):
-        chapters = [e[1] for e in g.scan((g.ROOT / 'main-landscape.tex').read_text(encoding='utf-8'), 'entry')
-                    if e[0] == 'input' and e[1].startswith('contents/')]
-        expected = [e[2] for p in chapters for e in g.scan((g.ROOT / p).read_text(encoding='utf-8'), p)
-                    if e[0] in ('file', 'inline')]
-        generated, _, _ = g.generate(g.ROOT)
-        actual = [e[2] for e in g.scan(generated, 'generated') if e[0] in ('file', 'inline')]
+        root = Path(__file__).resolve().parents[2]
+        chapters = [m[1] for line in (root / 'main-landscape.tex').read_text(encoding='utf-8').splitlines()
+                    if (m := g.CHAPTER_RE.match(line.strip()))]
+        expected = [item for p in chapters for item in g.extract_chapter(root, p)[0]
+                    if item.startswith(r'\InputCode') or item.startswith(r'\begin{minted}')]
+        generated, _, _, _ = g.generate(root)
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_root = Path(tmp)
+            body = generated.split(g.BEGIN_LINE, 1)[1]
+            (tmp_root / 'gen.tex').write_text(body, encoding='utf-8')
+            actual = [item for item in g.extract_chapter(root, str(tmp_root / 'gen.tex'))[0]
+                      if item.startswith(r'\InputCode') or item.startswith(r'\begin{minted}')]
         self.assertEqual(actual, expected)
 
     def test_real_entry_preamble(self):
         """真实入口：代码版导言区等于横版导言区换布局一行再加版本标记。"""
-        landscape = (g.ROOT / 'main-landscape.tex').read_text(encoding='utf-8')
-        generated, _, _ = g.generate(g.ROOT)
+        root = Path(__file__).resolve().parents[2]
+        landscape = (root / 'main-landscape.tex').read_text(encoding='utf-8')
+        generated, _, _, _ = g.generate(root)
         before = landscape.split(g.BEGIN_LINE)[0].rstrip('\n').split('\n')
         expected = [g.HEADER] + [g.CODE_LAYOUT_LINE if line == g.LAYOUT_LINE else line for line in before]
         self.assertEqual(generated.split(g.BEGIN_LINE)[0].rstrip('\n').split('\n'),
