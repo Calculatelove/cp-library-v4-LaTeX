@@ -2,9 +2,8 @@
 % 由各版布局在 shared/fonts.tex、shared/colors.tex 之后 \input。
 % 某版需要不同的代码字号时，在 \input 之后用 \setminted{fontsize=…} 覆盖。
 
-% 使用 bw 提供 Pygments 转义与分词接口，在每次加载样式后替换 token 外观。
-% 兼容目标：minted 3.x / Pygments 2.x；不安装系统 Python 插件。
-% 未列出的 token 不增加颜色、粗体、下划线或错误边框。
+% 基于 bw 样式的 Pygments 分词接口替换 token 外观（minted 3.x / Pygments 2.x）。
+% 未列出的 token 不增加颜色、粗体、斜体、下划线或错误边框。
 \makeatletter
 \newcommand{\BookCodeBlueText}[1]{\textcolor{BookCodeBlue}{#1}}
 \newcommand{\BookCodeGreenText}[1]{\textcolor{BookCodeGreen}{#1}}
@@ -15,10 +14,10 @@
 \let\BookToken@ow\BookToken@k
 % 内建名称：C++ 的 true、false、NULL，Bash、Python 的内建命令与函数。
 \let\BookToken@nb\BookToken@k
+\let\BookToken@cp\BookToken@k
 \def\BookToken@s{\let\PYG@tc\BookCodeGreenText}
+\let\BookToken@cpf\BookToken@s
 \def\BookToken@c{\let\PYG@tc\BookCodeCommentText}
-\def\BookToken@cp{\let\PYG@tc\BookCodeBlueText\let\PYG@it\relax}
-\def\BookToken@cpf{\let\PYG@tc\BookCodeGreenText\let\PYG@it\relax}
 % Pygments 2.19、2.20 把 1ll、1llu、1lu 分成浮点数 1l 与名称 l、lu、u（pygments/pygments#1847），
 % 把 C++23 的 1z、1uz、1zu 分成整数与名称 z、zu。数字后紧跟只由 l、u、z（含大写）组成的名称时，
 % 名称只会是拆开的后缀，改按数字着色；10_km 等自定义后缀以下划线开头，不受影响。上游修复进入 TeX Live 后可删除。
@@ -53,24 +52,18 @@
 \def\BookCode@Number@i#1\endgroup{%
   \@ifnextchar.{\let\PYG@tc\relax\PYG@do{#1}\endgroup}{\PYG@do{#1}\endgroup}}
 \AddToHook{cmd/minted@defstyle/after}{%
-  \edef\BookCodeStyle{\mintedtexoptvalueof{style}}%
-  \ifdefstring{\BookCodeStyle}{bw}{%
-    \def\PYG@tok#1{\ifcsname BookToken@#1\endcsname
-      \csname BookToken@#1\endcsname\fi}%
-    % 同 Pygments 的 \PYG，只加入上面两项处理。
-    \def\PYG#1#2{\PYG@reset\PYG@toks#1+\relax+\BookCode@Suffix{#1}{#2}%
-      \ifstrequal{#1}{l+m}{\BookCode@Number{#2}}{\PYG@do{#2}}}%
-  }{}%
+  \def\PYG@tok#1{\ifcsname BookToken@#1\endcsname
+    \csname BookToken@#1\endcsname\fi}%
+  % 同 Pygments 的 \PYG，只加入上面两项处理。
+  \def\PYG#1#2{\PYG@reset\PYG@toks#1+\relax+\BookCode@Suffix{#1}{#2}%
+    \ifstrequal{#1}{l+m}{\BookCode@Number{#2}}{\PYG@do{#2}}}%
 }
 \makeatother
 \setminted{
-  fontfamily=bookcode,fontsize=\fontsize{8}{10.5}\selectfont,
-  baselinestretch=1,style=bw,linenos=false,
+  fontfamily=tt,fontsize=\fontsize{8}{10.5}\selectfont,
+  baselinestretch=1,style=bw,
   formatcom=\color{BookCodeText}\mdseries\upshape,
-  breaklines=true,breakanywhere=false,tabsize=4
+  breaklines=true,tabsize=4
 }
-% 词法高亮并非 C++ 语义分析；仅补充明确要求的三个标准库类型名称、本书的整数类型别名 i64、i128、u64、u32，
-% 以及 GCC 的 __int128_t、__uint128_t（__int128 已是关键字）。这些别名与 GCC 类型名不会用作变量名。
+% 补充常用的 C++ 标准库与整数别名类型名，按关键字/类型着色。
 \setminted[cpp]{extrakeywordstype={vector,string,pair,i64,i128,u64,u32,__int128_t,__uint128_t}}
-\setminted[c++]{extrakeywordstype={vector,string,pair,i64,i128,u64,u32,__int128_t,__uint128_t}}
-\setminted[cxx]{extrakeywordstype={vector,string,pair,i64,i128,u64,u32,__int128_t,__uint128_t}}
