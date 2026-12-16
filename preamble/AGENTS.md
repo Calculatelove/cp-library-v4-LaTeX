@@ -8,7 +8,7 @@
 - `layout-<版本>.tex`：放本版参数和专用行为。
 - `shared/`：放跨版本复用的实现与各版相同的默认值，不放各版不同的参数，由各版布局按顺序 `\input`，入口不直接引用。某版需要不同取值时，增加参数或在该版布局中覆盖，不在共用文件里按版本分支（用户确认）。
 - `mystyle.tex`：只有 `\Highlight`、`\InputCode`、`quoteblock`、`\Separator` 四个自定义接口。新增接口或改变外观须经用户确认。
-- 命名：共用实现的命令、颜色和计数器以 `Book` 开头，expl3 变量用 `book` 模块名；供入口或样张调用的命令（`\EnglishTitle`、`\TitlePageImage`、`\RepositoryURL`、`\TitlePageReadCommit`、`\TitlePageSetup`）不加前缀。
+- 命名：共用实现的命令、颜色和计数器以 `Book` 开头，expl3 变量用 `book` 模块名；供入口或样张调用的命令（`\EnglishTitle`、`\TitlePageImage`、`\RepositoryURL`、`\TitlePageReadCommit`）不加前缀。
 
 ## 文档维护
 

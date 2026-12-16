@@ -13,7 +13,7 @@
 | `twocolumn.tex` | 启动双栏、通栏目录标题、页顶所在章的页眉（`\BookChapterAnchor`）、图片按栏宽解释 `\textwidth` | 横版 |
 | `code.tex` | Pygments 词法配色、minted 默认设置 | 两版 |
 | `code-card.tex` | `\InputCode` 的文件名、标题栏、图标、边框和外侧行号 | 两版 |
-| `titlepage.tex` | 扉页与提交信息读取（`\TitlePageReadCommit`），元信息命令（`\EnglishTitle`、`\TitlePageImage`、`\RepositoryURL`），版面参数接口（`\TitlePageSetup`） | 两版 |
+| `titlepage.tex` | 扉页与提交信息读取（`\TitlePageReadCommit`），元信息命令（`\EnglishTitle`、`\TitlePageImage`、`\RepositoryURL`） | 两版 |
 
 ## 载入顺序
 
@@ -25,7 +25,7 @@
 
 ## 参数
 
-- 扉页：`\TitlePageSetup{title=…, english=…, author=…, image=…, stamp=…, image-width=…, image-height=…}`。前五项是以纸张中心为原点的纵向位置（书名、英文书名、作者的基线，配图区中心，底部信息区底边），后两项是配图区尺寸。各版布局应给齐 7 项，缺项不一定报错（如配图区宽高缺失时配图会缩成一点）；纵向位置按原文交给 TikZ，宽高经 `\setlength` 设置，都不预先换算。
+- 扉页：各版布局在载入 `titlepage.tex` 后定义 `\BookTitlePageTop`，给出书名基线距纸张顶边的距离；标题区与配图的内部间距、配图区尺寸及底部信息区距底边距离两版共用。
 - 代码字号默认值见 `code.tex`；某版要不同时，在载入 `code.tex` 之后用 `\setminted{fontsize=…}` 覆盖。
 - 代码卡片与引用块的前后距：各版布局在载入 `text.tex` 后调用 `\BookSetBoxSpacing{前距}{后距}` 定义 `book-box-spacing` 样式，供代码卡片与引用块使用。
 - 横版须在 `\titleformat{\section}` 的标题文字处调用 `\BookChapterAnchor`，页眉据此判断页顶所在的章。
