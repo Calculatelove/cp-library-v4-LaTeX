@@ -5,11 +5,8 @@
 及其所属标题。横版入口中的其他内容（元信息、扉页、目录等）原样沿用。
 """
 from pathlib import Path
-import argparse
-import os
 import re
 import sys
-import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
 HEADINGS = {'section': 1, 'subsection': 2, 'subsubsection': 3, 'paragraph': 4, 'subparagraph': 5}
@@ -208,35 +205,14 @@ def generate(root):
     return derive(source, blocks), counts, unused
 
 
-def replace_atomically(destination, text):
-    """先写临时文件再整体替换，失败时不留下半个入口。"""
-    temporary = None
-    try:
-        with tempfile.NamedTemporaryFile(mode='w', encoding='utf-8', dir=destination.parent,
-                                         prefix=f'.{destination.stem}-', delete=False) as f:
-            temporary = Path(f.name)
-            f.write(text)
-        temporary.chmod(0o644)
-        os.replace(temporary, destination)
-    finally:
-        if temporary and temporary.exists():
-            temporary.unlink()
-
-
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--check', action='store_true', help='只检查 main-code.tex 是否与横版入口及章节一致，不写文件')
-    args = parser.parse_args()
+    if len(sys.argv) != 1:
+        sys.exit('用法：python3 scripts/generate-code.py')
     try:
         result, counts, unused = generate(ROOT)
-        destination = ROOT / 'main-code.tex'
-        current = destination.read_text(encoding='utf-8') if destination.exists() else None
-        if args.check and current != result:
-            raise ValueError('main-code.tex 需要重新生成')
-        if not args.check and current != result:
-            replace_atomically(destination, result)
-        for chapter, files, inline in counts:
-            print(f'{Path(chapter).stem}: 文件 {files}，内嵌 {inline}')
+        destination = ROOT / 'build/code/main-code.tex'
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        destination.write_text(result, encoding='utf-8')
         print(f'合计：文件 {sum(c[1] for c in counts)}，内嵌 {sum(c[2] for c in counts)}')
         for path in unused:
             print('未收录（正文未引用）：' + path)

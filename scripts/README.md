@@ -1,37 +1,25 @@
 # 脚本
 
-本目录存放构建与检查用的工具脚本，从任意工作目录运行都以项目根目录解析路径。工具的单元测试在 `tests/`；导言区样张及其专用检查在 `preamble/tests/`。根目录 `run.sh`、网页 `site/` 与 Pages 部署的说明也写在本文件。
+本目录存放构建与检查用的工具脚本，从任意工作目录运行都以项目根目录解析路径。工具的单元测试在 `tests/`；导言区样张在 `preamble/tests/`。根目录 `run.sh`、网页 `site/` 与 Pages 部署的说明也写在本文件。
 
 | 文件 | 用途 |
 | --- | --- |
-| `check.sh` | 一键检查：默认快速检查，`--full` 另编译并检查导言区回归样张 |
-| `generate-code.py` | 以横版入口为模板生成代码版入口 `main-code.tex` |
+| `check.sh` | 一键检查：默认快速检查，`--full` 另编译常用样张并检查日志 |
+| `generate-code.py` | 以横版为模板生成 `build/code/main-code.tex` |
 | `commit-info.sh` | 输出扉页使用的提交信息 |
 | `xelatex-converge.sh` | 用 XeLaTeX 编译到目录与交叉引用稳定；根目录 `run.sh` 与 `preamble/tests` 各组的 `run.sh` 共用 |
-| `tests/` | 上述工具的单元测试，以及入口一致性检查，见“单元测试” |
+| `tests/` | 代码版生成、扉页提交信息与入口一致性的单元测试 |
 
 保留现有简短脚本的分工，不继续合并入口，也不添加自动判断改动影响范围的工具（用户确认：避免为简化操作引入新的维护机制）；验证范围按 `preamble/AGENTS.md` 选择。
 
 ## 一键检查
 
 ```sh
-scripts/check.sh          # 快速检查；建议每次提交前运行
-scripts/check.sh --full   # 编译默认回归样张并检查 PDF 功能
+scripts/check.sh          # 单元测试，含两个手写入口的一致性、代码版的收录内容和顺序
+scripts/check.sh --full   # 另编译常用样张并检查日志
 ```
 
-- 快速检查：`tests/` 中的全部单元测试（含入口一致性）、`generate-code.py --check`（代码版入口是否最新）。
-- `--full` 另外依次运行 `preamble/tests` 各版的 `run.sh`，以及竖版、横版、代码版的样张 PDF 检查（代码版复用横版检查）。此命令不构建或扫描整书；日常修改按 `preamble/AGENTS.md` 的分级范围选择验证。
-- 某一步失败不会中断后续步骤，最后汇总列出失败的步骤；有失败时返回 1，用法错误返回 2。PDF 检查需要 PyMuPDF，见 `preamble/tests/README.md`。
-
-### 单元测试
-
-`tests/` 中的单元测试依赖 Python 3 与 git；`scripts/check.sh` 会运行它们，也可单独运行：
-
-```sh
-python3 -B -m unittest discover -s scripts/tests
-```
-
-测试涵盖代码版生成器（`test_generate_code.py`）、扉页提交信息（`test_commit_info.py`），以及两个手写入口除布局引用外逐行一致（`test_entries.py`）。临时文件使用系统临时目录。
+快速检查只需 Python 3 和 git，代码版入口在内存中生成并核对，不写文件。`--full` 不构建整书，样张选择和 PDF 目视检查见 [样张指南](../preamble/tests/README.md)。检查失败时会继续运行后续步骤，最后汇总。
 
 ## 整书构建
 
@@ -44,7 +32,7 @@ python3 -B -m unittest discover -s scripts/tests
 ```
 
 - 最终 PDF 为 `build/main-<版本>.pdf`，辅助文件与 minted 缓存保留在 `build/<版本>/`，按版本隔离。根目录 `build/` 被 Git 忽略；PDF 由用户在提交后编译，发布到 GitHub Release。
-- 先检查 `xelatex`、`latexminted` 是否可用；空入口提前报错。`code` 与 `all` 先运行 `generate-code.py` 生成代码版入口，生成失败则不启动编译。`all` 先检查全部入口，再按竖版、横版、代码版依次构建，遇到失败停止。
+- `code` 与 `all` 先运行 `generate-code.py` 生成代码版入口，生成失败则不启动编译。`all` 按竖版、横版、代码版依次构建，遇到失败停止。
 - 每个版本编译前调用 `commit-info.sh`，把提交信息写入 `build/<版本>/main-<版本>.commit` 供扉页读取；不在 Git 仓库中时不生成，`build/` 以外有未提交修改时在终端提示。
 - 编译由 `xelatex-converge.sh` 完成，结束时打印末轮警告汇总；完整日志保留在各版本输出目录的 `.log` 文件中。
 - 收敛并生成非空 PDF 后，将 PDF 移到 `build/` 顶层并替换同名成品；编译失败时返回非零，保留上一次成功的顶层 PDF。成功或失败均保留本版辅助文件、日志、提交信息文件与 minted 缓存（用户确认：减少重复构建耗时并方便排查警告）。产物均被 Git 忽略。
@@ -89,30 +77,11 @@ cp site/index.html build/
 
 ## 代码版生成
 
-`generate-code.py` 使用 Python 3 标准库：
+运行 `./run.sh code` 或 `./run.sh all` 会自动生成 `build/code/main-code.tex`。只想查看入口时运行 `python3 scripts/generate-code.py`。入口是构建产物，不手改、不提交（用户确认）。
 
-```sh
-python3 scripts/generate-code.py
-python3 scripts/generate-code.py --check
-python3 -B scripts/tests/test_generate_code.py
-./run.sh code
-```
+以横版入口为模板，换用代码版布局，在导言区末尾加 `\EditionLabel{代码版}`，将各章引用替换为该章的代码及所属标题。保留标题层级、可选短标题和原有顺序，省略无代码的分支。代码只收录 `\InputCode` 和完整的 minted 环境，参数、缩进、空行和注释原样保留，不标注来源或行号（用户确认）。
 
-章节顺序取自 `main-landscape.tex` 的 contents 引用；章内按源码顺序保留 `\InputCode` 与完整的 minted 环境，只输出这些代码所属的原有标题及其祖先标题，没有代码的分支不输出。未被入口引用的编号章节会警告，未被引用的代码文件会列出但不收录。不修改章节或代码文件。收录范围由用户批准。
-
-生成 `main-code.tex`，不要手工编辑它；修改横版入口或章节后重新生成。代码版入口以横版入口为模板（用户批准），只做三处变换：
-
-1. `\input{preamble/layout-landscape.tex}` 换成 `\input{preamble/layout-code.tex}`；
-2. 在导言区末尾、`\begin{document}` 之前加 `\EditionLabel{代码版}`；
-3. 把每个章节引用换成该章中的代码及其所属标题，没有代码的章节整章省略。
-
-横版入口中的其他内容，包括书名等元信息、`\maketitle`、`\tableofcontents` 和注释，都原样沿用；生成器本身不写死任何书籍信息。横版入口须恰好有一行布局引用和一行 `\begin{document}`，章节引用须单独占一行，否则报错、不生成入口。入口文本中连续的空行合并为一行，内嵌 minted 代码内部的空行原样保留。
-
-保留代码参数、语言、缩进、空行和注释，保留标题格式和可选短标题。生成的入口不标注来源文件或行号（用户确认）：每章的一级标题与章节文件同名，已能看出出处；行号随正文增删而变，写进入口会让只改正文的提交也要重新生成入口。`--check` 不写文件，入口过期时返回非零。
-
-解析器针对当前项目的静态 LaTeX 写法，支持平衡花括号、注释和 minted 原样文本；不是 TeX 宏展开器，不支持用宏动态生成标题或代码，也不支持条件分支选目。遇到其他代码环境、带星号的标题、嵌套 `\input`、缺失文件或未闭合的参数时，报告来源并停止。正文中可用的写法见 `WRITING.md`；引入新的内容语法时，需要扩展解析与测试。
-
-所有检查通过后才原子替换入口；失败时不覆盖旧入口，内容相同时不重复写入。
+章节引用须单独占一行。生成器只解析 [正文约定](../WRITING.md) 中的静态写法，不展开宏。遇到缺失文件、未闭合参数或不支持的代码环境等会报错。未引用的编号章节会警告，未引用的代码文件只列出、不收录。
 
 ## 扉页提交信息
 

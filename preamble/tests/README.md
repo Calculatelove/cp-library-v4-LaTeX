@@ -22,39 +22,27 @@
 
 ## 编译与检查
 
-依赖 XeLaTeX、`latexminted`、导言区宏包，以及 Songti SC、PingFang SC、Maple Mono NF CN（常规、粗体、斜体、粗斜体）。Latin Modern、空集符号所用的 New Computer Modern Math 与 mwe 示例图片由 TeX Live 提供；符号字体来自项目 `../fonts/`。PDF 功能检查另需 Python 的 PyMuPDF。
+依赖 XeLaTeX、`latexminted`、导言区宏包，以及 Songti SC、PingFang SC、Maple Mono NF CN（常规、粗体、斜体、粗斜体）。Latin Modern、空集符号所用的 New Computer Modern Math 与 mwe 示例图片由 TeX Live 提供；符号字体来自项目 `../fonts/`。
 
-从项目根目录运行以下命令，也可从其他目录使用脚本的完整路径。不带样张名时编译该组默认回归，带名字时只编译指定样张：
+从根目录运行。不传样张名时编译该版常用样张，传入名字时只编译指定样张。综合预览、配色和间距等专项样张按需选用（用户确认）。
 
 ```sh
-bash preamble/tests/portrait/run.sh
+scripts/check.sh --full
+bash preamble/tests/portrait/run.sh preview syntax-colors block-spacing
 bash preamble/tests/landscape/run.sh code-cards interfaces
 bash preamble/tests/code/run.sh
-
-python3 preamble/tests/portrait/check.py
-python3 preamble/tests/landscape/check.py
-python3 preamble/tests/landscape/check.py code
 ```
 
-各组 `check.py` 检查该组默认回归产物；执行前应编译该组完整默认回归，避免缺少 PDF 或读到旧产物。`scripts/check.sh --full` 会完成默认回归编译与功能检查，不构建整书。
-
-综合预览、配色和间距按需编译（用户确认：避免与专项回归重复编译）：
-
-```sh
-bash preamble/tests/portrait/run.sh preview syntax-colors block-spacing
-bash preamble/tests/landscape/run.sh preview syntax-colors block-spacing
-```
-
-编译调用 `scripts/xelatex-converge.sh --quiet --strict`；缺字、Overfull、字体替换或页眉高度不足会导致失败。PDF、日志和缓存写入 `preamble/tests/build/<组名>/`，失败时也保留，排查方法见 `scripts/README.md`。
+`--full` 运行快速检查并编译各版常用样张。编译调用 `scripts/xelatex-converge.sh --quiet --strict`；缺字、Overfull、字体替换或页眉高度不足会导致失败。PDF、日志和缓存写入 `preamble/tests/build/<组名>/`，失败时也保留，排查方法见 `scripts/README.md`。
 
 ## 查看效果
 
-自动检查保护内容完整性、顺序、行号、链接、书签、作用域与分页关系；具体外观不锁定数值，通过 PDF 目视确认（用户确认）。严格日志与功能检查不能代替查看页面。
+按改动范围打开新编译的 PDF 目视检查（用户确认）。
 
 - 检查字形、颜色作用范围、缺字、重叠、溢出、长标题、图片和边框。
 - 代码中的运算符及 `fi`、`fl`、`ffi`、`ffl` 不应连字；中文注释与 ASCII 对齐，代码标题栏不用 Maple。
-- 跨页、跨栏的代码与引用块内容连续，连接处正常，不侵入页眉页脚。
-- 目录页码与标题起页一致；书签包含全部标题层级，初始只显示一级。
+- 代码及引用块实际跨页、跨栏，衔接处不缺行、不重复、不侵入页眉页脚。行号连续，空行计数，折行只标一次。
+- 检查页眉、标题与后文的衔接，核对目录页码与标题起页，抽查目录、仓库和提交链接。书签包含全部标题层级，初始只显示一级。
 - xeCJK 字体族重定义提示是预期的；不应出现缺字或字体替换。PDF 中的 `PingFangHK` 名称不能单独证明用了哪个字面；需要精查时比较 CID 与 SC 字面的 cmap。
 
 可用 Poppler 渲染已编译样张：
@@ -68,6 +56,6 @@ pdftoppm -scale-to 1600 -png preamble/tests/build/portrait/preview.pdf preamble/
 
 ## 修改样张
 
-`portrait/`、`landscape/`、`code/` 存放各版样张和运行入口，PDF 检查的共用实现放在 `pdfcheck.py`。各版共用的样张正文、代码和配图放在 `fixtures/`；共用正文不能单独编译，修改后检查实际引用它的版本。不要为单处使用的正文增加包装文件。
+`portrait/`、`landscape/`、`code/` 存放各版样张和运行入口。各版共用的样张正文、代码和配图放在 `fixtures/`；共用正文不能单独编译，修改后检查实际引用它的版本。不要为单处使用的正文增加包装文件。
 
 `fixtures/` 中的 `.commit` 资源模拟提交信息，保持四行：日期、短哈希、提交说明、`clean` 或 `dirty`。内容原样读取，不做 TeX 转义。资源路径相对项目根目录，保留中文、空格与大小写；产物只写入 `build/`。

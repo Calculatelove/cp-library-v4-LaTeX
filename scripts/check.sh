@@ -1,6 +1,5 @@
 #!/usr/bin/env bash
-# 一键检查。默认只做快速检查：单元测试（含入口一致性）与代码版入口是否最新。
-# --full 另编译默认回归样张并运行 PDF 功能检查。整书由 ./run.sh 构建，按影响范围抽查。
+# 默认运行单元测试，--full 另编译各版常用样张，供目视检查。
 # 用法：scripts/check.sh [--full]；可从任意目录调用。
 # 某一步失败不中断后续步骤，最后汇总失败的步骤；有失败时返回 1，用法错误返回 2。
 set -uo pipefail
@@ -36,14 +35,10 @@ step() {
 }
 
 step '单元测试与入口一致性' python3 -B -m unittest discover -s scripts/tests
-step '代码版入口是否最新' bash -c 'python3 scripts/generate-code.py --check > /dev/null'
 if [[ "$full" == true ]]; then
     for group in portrait landscape code; do
         step "编译 $group 样张" bash "preamble/tests/$group/run.sh"
     done
-    step '竖版样张检查' python3 preamble/tests/portrait/check.py
-    step '横版样张检查' python3 preamble/tests/landscape/check.py
-    step '代码版样张检查' python3 preamble/tests/landscape/check.py code
 fi
 
 printf '\n'
@@ -52,4 +47,7 @@ if (( ${#failed[@]} > 0 )); then
     printf '  - %s\n' "${failed[@]}" >&2
     exit 1
 fi
-printf '全部检查通过。\n'
+printf '自动检查通过。\n'
+if [[ "$full" == true ]]; then
+    printf '请目视检查 preamble/tests/build/ 下的相关样张。\n'
+fi

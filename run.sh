@@ -22,25 +22,10 @@ esac
 project_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 cd -- "$project_dir"
 
-# 代码版先生成入口；生成器失败时不启动任何版本的编译。
-for target in "${targets[@]}"; do
-    if [[ "$target" == code ]]; then
-        if ! command -v python3 >/dev/null 2>&1; then
-            printf '缺少依赖：python3。\n' >&2
-            exit 1
-        fi
-        python3 scripts/generate-code.py
-    fi
-done
-
-# all 在编译前检查全部入口，避免空占位文件导致无意义的部分构建。
-for target in "${targets[@]}"; do
-    source_file="main-$target.tex"
-    if [[ ! -f "$source_file" ]] || ! grep -q '[^[:space:]]' "$source_file"; then
-        printf '入口不存在或仍为空占位文件：%s，请先补全。\n' "$source_file" >&2
-        exit 1
-    fi
-done
+# all 先生成代码版入口，生成失败时不启动整书编译。
+if [[ "${1:-}" == code || "${1:-}" == all ]]; then
+    python3 scripts/generate-code.py
+fi
 for dependency in xelatex latexminted; do
     if ! command -v "$dependency" >/dev/null 2>&1; then
         printf '缺少依赖：%s，请安装并加入 PATH。\n' "$dependency" >&2
@@ -51,7 +36,10 @@ done
 build_target() {
     local target="$1"
     local job="main-$target" output_dir="build/$target"
-    local commit_info
+    local source_file="$job.tex" commit_info
+    if [[ "$target" == code ]]; then
+        source_file="$output_dir/$job.tex"
+    fi
     mkdir -p "$output_dir"
 
     # 扉页提交信息：在代码版入口生成之后读取 Git 状态；不在 Git 仓库中时不生成文件。
@@ -66,7 +54,7 @@ build_target() {
     fi
 
     # 编译至收敛（至少两轮、最多八轮）由共用脚本负责；从根目录编译，使用默认受限 shell escape。
-    if ! bash scripts/xelatex-converge.sh "$job.tex" "$output_dir"; then
+    if ! bash scripts/xelatex-converge.sh "$source_file" "$output_dir"; then
         printf '已保留本版辅助文件和日志：%s/。\n' "$output_dir" >&2
         return 1
     fi
