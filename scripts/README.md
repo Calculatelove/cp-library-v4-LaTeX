@@ -5,33 +5,31 @@
 | 文件 | 用途 |
 | --- | --- |
 | `check.sh` | 一键检查：默认快速检查，`--full` 另编译常用样张并检查日志 |
-| `generate-code.py` | 以横版为模板生成 `build/code/main-code.tex` |
 | `commit-info.sh` | 输出扉页使用的提交信息 |
 | `xelatex-converge.sh` | 用 XeLaTeX 编译到目录与交叉引用稳定；根目录 `run.sh` 与 `preamble/tests` 各组的 `run.sh` 共用 |
-| `tests/` | 代码版生成、扉页提交信息与入口一致性的单元测试 |
+| `tests/` | 扉页提交信息与入口一致性的单元测试 |
 
 保留现有简短脚本的分工，不继续合并入口，也不添加自动判断改动影响范围的工具（用户确认：避免为简化操作引入新的维护机制）；验证范围按 `preamble/AGENTS.md` 选择。
 
 ## 一键检查
 
 ```sh
-scripts/check.sh          # 单元测试，含两个手写入口的一致性、代码版的收录内容和顺序
+scripts/check.sh          # 单元测试，含两个手写入口的一致性
 scripts/check.sh --full   # 另编译常用样张并检查日志
 ```
 
-快速检查只需 Python 3 和 git，代码版入口在内存中生成并核对，不写文件。`--full` 不构建整书，样张选择和 PDF 目视检查见 [样张指南](../preamble/tests/README.md)。检查失败时会继续运行后续步骤，最后汇总。
+快速检查只需 Python 3 和 git。`--full` 不构建整书，样张选择和 PDF 目视检查见 [样张指南](../preamble/tests/README.md)。检查失败时会继续运行后续步骤，最后汇总。
 
 ## 整书构建
 
 ```sh
 ./run.sh             # 默认 portrait
 ./run.sh landscape
-./run.sh code
 ./run.sh all
 ```
 
 - 最终 PDF 为 `build/main-<版本>.pdf`，辅助文件与 minted 缓存保留在 `build/<版本>/`，按版本隔离。根目录 `build/` 被 Git 忽略；PDF 由用户在提交后编译，发布到 GitHub Release。
-- `code` 与 `all` 先运行 `generate-code.py` 生成代码版入口，生成失败则不启动编译。`all` 按竖版、横版、代码版依次构建，遇到失败停止。
+- `all` 按竖版、横版依次构建，遇到失败停止。
 - 编译前调用 `commit-info.sh`，把提交信息写入 `build/<版本>/main-<版本>.commit` 供扉页读取；不在 Git 仓库中或尚无提交时不生成，`build/` 以外有未提交修改时在终端提示。
 - 编译由 `xelatex-converge.sh` 完成，结束时打印末轮警告汇总；完整日志保留在各版本输出目录的 `.log` 文件中。
 - 收敛并生成非空 PDF 后，将 PDF 移到 `build/` 顶层并替换同名成品；编译失败时返回非零，保留上一次成功的顶层 PDF。成功或失败均保留本版辅助文件、日志、提交信息文件与 minted 缓存（用户确认：减少重复构建耗时并方便排查警告）。产物均被 Git 忽略。
@@ -48,7 +46,7 @@ scripts/check.sh --full   # 另编译常用样张并检查日志
 
 ## 网页与部署
 
-`site/index.html` 是展示三版 PDF 的网页：顶部导航栏切换竖版、横版、代码版，下方内嵌浏览器自带的 PDF 阅读器，外观随浏览器而异；触屏设备、窄窗口或不能内嵌 PDF 的浏览器改为直接打开 PDF 的链接。网页按相对路径引用同目录的 `main-<版本>.pdf`，仓库中不存放 PDF。
+`site/index.html` 是展示两版 PDF 的网页：顶部导航栏切换竖版、横版，下方内嵌浏览器自带的 PDF 阅读器，外观随浏览器而异；触屏设备、窄窗口或不能内嵌 PDF 的浏览器改为直接打开 PDF 的链接。网页按相对路径引用同目录的 `main-<版本>.pdf`，仓库中不存放 PDF。
 
 本地预览：
 
@@ -62,8 +60,8 @@ cp site/index.html build/
 部署由 `.github/workflows/pages.yml` 完成：
 
 - 发布 Release、向 main 推送 `site/` 或该 workflow 的改动、在 Actions 页手动运行（Run workflow）时部署。
-- 每次都取默认分支上的网页与最新 Release（不含草稿与预发布）的三个 PDF；三版缺一或 SHA-256 与 Release 记录不符时失败，网站保留上一次部署。
-- Release 附件沿用 `build/` 中的原名 `main-portrait.pdf`、`main-landscape.pdf`、`main-code.pdf`；GitHub 会改写含特殊字符的附件名。
+- 每次都取默认分支上的网页与最新 Release（不含草稿与预发布）的两个 PDF；两版缺一或 SHA-256 与 Release 记录不符时失败，网站保留上一次部署。
+- Release 附件沿用 `build/` 中的原名 `main-portrait.pdf`、`main-landscape.pdf`；GitHub 会改写含特殊字符的附件名。
 
 以下情况不会自动部署，要在 Actions 页手动运行：
 
@@ -73,14 +71,6 @@ cp site/index.html build/
 首次启用时，在仓库 Settings → Pages → Build and deployment 把 Source 设为 GitHub Actions，再手动运行一次。默认网址为 `https://calculatelove.github.io/cp-library-v4-LaTeX/`。Pages 允许浏览器缓存约 10 分钟，部署后若仍是旧版，稍等或强制刷新。
 
 修改网页后，按本地预览检查浅色、深色、版本切换与窄窗口；workflow 的改动只能推送后由实际运行验证。
-
-## 代码版生成
-
-运行 `./run.sh code` 或 `./run.sh all` 会自动生成 `build/code/main-code.tex`。只想查看入口时运行 `python3 scripts/generate-code.py`。入口是构建产物，不手改、不提交（用户确认）。
-
-以横版入口为模板，换用代码版布局，在导言区末尾加 `\EditionLabel{代码版}`，将各章引用替换为该章的代码及所属标题。保留标题层级、可选短标题和原有顺序，省略无代码的分支。代码只收录 `\InputCode` 和完整的 minted 环境，参数、缩进、空行和注释原样保留，不标注来源或行号（用户确认）。
-
-章节引用须单独占一行。生成器只解析 [正文约定](../WRITING.md) 中的静态写法，不展开宏。遇到缺失文件、未闭合参数或不支持的代码环境等会报错。未引用的编号章节会警告，未引用的代码文件只列出、不收录。
 
 ## 扉页提交信息
 

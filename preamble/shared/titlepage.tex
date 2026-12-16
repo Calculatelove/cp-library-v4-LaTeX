@@ -1,6 +1,6 @@
-% 三版共用的扉页：书名、英文书名、作者、配图，以及底部的仓库地址与 Last commit；设了版本标记时悬挂在书名右侧。
+% 两版共用的扉页：书名、英文书名、作者、配图，以及底部的仓库地址与 Last commit。
 % 由各版布局在 shared/fonts.tex、shared/colors.tex 之后 \input，再用 \TitlePageSetup 给出本版的版面参数。
-% 书名、作者、英文书名、配图路径、版本标记与仓库地址由入口提供；路径均相对于项目根目录。
+% 书名、作者、英文书名、配图路径与仓库地址由入口提供；路径均相对于项目根目录。
 % 绝对定位依赖 TikZ 的 remember picture，至少编译两轮（根目录 run.sh 已保证）。
 
 \newfontfamily\BookTitlePageMediumLatin{PingFang SC Medium}
@@ -28,26 +28,16 @@
 \newcommand{\TitlePageSetup}[1]{\pgfkeys{/book/titlepage/.cd,#1}}
 
 \makeatletter
-% 元信息：英文书名、配图路径与版本标记；不写或参数为空时省略对应内容。
-% 版本标记只写文字（如“代码版”），全角括号与样式由扉页添加。
+% 元信息：英文书名与配图路径；不写或参数为空时省略对应内容。
 \newcommand*{\EnglishTitle}[1]{\gdef\BookTitlePage@EnglishTitle{#1}}
 \newcommand*{\TitlePageImage}[1]{\gdef\BookTitlePage@Image{#1}}
-\newcommand*{\EditionLabel}[1]{\gdef\BookTitlePage@Edition{#1}}
 \let\BookTitlePage@EnglishTitle\@empty
 \let\BookTitlePage@Image\@empty
-\let\BookTitlePage@Edition\@empty
-% PDF 文档属性同步入口的书名与作者；有版本标记时标题附上，如“算法竞赛小记（代码版）”。
-% 入口未设置书名或作者时不写入。
+% PDF 文档属性同步入口的书名与作者；入口未设置书名或作者时不写入。
 \let\BookTitlePage@DefaultTitle\@title
 \let\BookTitlePage@DefaultAuthor\@author
 \AtBeginDocument{%
-  \ifx\@title\BookTitlePage@DefaultTitle\else
-    \ifx\BookTitlePage@Edition\@empty
-      \hypersetup{pdftitle={\@title}}%
-    \else
-      \hypersetup{pdftitle={\@title（\BookTitlePage@Edition）}}%
-    \fi
-  \fi
+  \ifx\@title\BookTitlePage@DefaultTitle\else\hypersetup{pdftitle={\@title}}\fi
   \ifx\@author\BookTitlePage@DefaultAuthor\else\hypersetup{pdfauthor={\@author}}\fi}
 \makeatother
 
@@ -110,7 +100,7 @@
   }
 % 仓库地址行（用户确认）：Nerd Fonts 的 GitHub 标志 oct-mark_github 加去掉开头 https:// 的地址，
 % 与日期同为等宽次要灰；整行链接到仓库，标志与地址作为整体居中。地址用等宽字体：苹方的连字符过宽，
-% 像破折号。标志与地址不像“（代码版）”那样悬挂：标志是这一行的开头，悬挂会让整行看着偏左。
+% 像破折号。标志是这一行的开头，不向左悬挂，避免整行看着偏左。
 % 标志取自等宽字体，字形宽 1 em，步进却只有 0.6 em，所以放进 1 em 宽的盒子，再空 0.45 em 接地址。
 \str_new:N \l__book_titlepage_repository_text_str
 \cs_new_protected:Npn \__book_titlepage_repository_line:
@@ -182,9 +172,6 @@
       font=\sffamily\fontsize{6.5}{8}\selectfont] (tag) {含未提交修改};}}
 
 % 版面以纸张中心为原点：标题区在上，配图居中偏下，底部信息区贴近底边；双栏正文不影响绝对定位的扉页。
-% 版本标记（用户确认，2026-10-15）：全角括号、苹方常规体 22 pt（书名字号的一半）、
-% 次要灰，与书名同基线，悬挂在书名右侧、不参与居中；书名仍以页面中轴居中，
-% 与英文书名、作者对齐。
 \makeatletter
 \renewcommand{\maketitle}{%
   \clearpage
@@ -195,11 +182,6 @@
     \begin{scope}[shift={(current page.center)}]
       \node[anchor=base,inner sep=0pt,text=BookTitlePageInk,
         font=\sffamily\bfseries\fontsize{44}{52}\selectfont] (title) at (0,\BookTitlePageTitleY) {\@title};
-      \ifx\BookTitlePage@Edition\@empty\else
-        \node[anchor=base west,inner sep=0pt,text=BookTitlePageSecondary,
-          font=\sffamily\mdseries\fontsize{22}{26}\selectfont] at (title.base east)
-          {（\BookTitlePage@Edition）};
-      \fi
       \ifx\BookTitlePage@EnglishTitle\@empty\else
         \node[anchor=base,inner sep=0pt,text=BookTitlePageSecondary,
           font=\sffamily\fontsize{15}{18}\selectfont] at (0,\BookTitlePageEnglishY)

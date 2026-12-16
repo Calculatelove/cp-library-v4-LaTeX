@@ -13,12 +13,12 @@
 
 ## 章节文件
 
-- 一篇章节一个文件：`contents/0xP0 类名/0xPQ 类名 主题.tex`。只写正文：不写文档类、宏包或 `document` 环境，不 `\input` 或 `\include` 其他文件。
-- 新增章节时同时加入竖版、横版两个入口。代码版在构建时自动生成，无需手动更新。
+- 一篇章节一个文件：`contents/0xP0 类名/0xPQ 类名 主题.tex`。只写正文：不写文档类、宏包或 `document` 环境。
+- 新增章节时同时加入竖版、横版两个入口。
 
 ## 标题
 
-- 层级依次为 `\section`、`\subsection`、`\subsubsection`、`\paragraph`、`\subparagraph`。不用带星号的命令，代码版生成器会报错；标题文字直接写出，不用宏生成，否则生成器识别不到。
+- 层级依次为 `\section`、`\subsection`、`\subsubsection`、`\paragraph`、`\subparagraph`。
 - 编号写在标题文字里，导言区已关闭自动编号；次级标题照原文写，不加编号。
 - 一级标题写成 `\section{0x31\ 数学\ 多项式}`，下一行紧跟 `\label{sec:0x31}`。各部分之间写 `\ `：汉字之间的普通空格会被 xeCJK 去掉，“数学 多项式”会排成“数学多项式”；数字、拉丁字母与汉字之间 xeCJK 会自动加中西文间距，写空格、`\ ` 或不写，宽度都一样。
 - 需要内部链接时，给目标标题加含所属编号的唯一标签，如 `\label{sec:0x11-common-formulas}`，链接写 `\hyperref[标签]{原文链接文字}`；不用 `\ref` 推导手写的编号。
@@ -63,8 +63,8 @@
 
 ## 行内代码与代码块
 
-- 行内代码写 `\texttt{…}`，内容按“特殊字符与标点”转义，如 `\texttt{std::stable\_sort()}`。不用 `\verb`（用户确认：代码版生成器不支持）；确需保留连续空格时先和用户商量。
-- 代码块只有两种写法，代码版生成器只认这两种（`verbatim`、`lstlisting`、`\inputminted`、`\lstinputlisting` 等都会报错）：
+- 行内代码写 `\texttt{…}`，内容按“特殊字符与标点”转义，如 `\texttt{std::stable\_sort()}`；需要保留连续空格或较多特殊字符时，也可按需使用 `\verb`。
+- 代码块常用两种写法：
   - 有对应文件：`\InputCode{cpp}{contents/0x10 基础/code/0x11 日期公式.cpp}`。标题栏显示文件名；显示名与文件名不同时写 `\InputCode[显示名]{cpp}{路径}`。正文不再重复写文件名，也不写引出代码的冒号。
   - 没有文件：`\begin{minted}{cpp}`……`\end{minted}`，代码原样保留，不去缩进、不格式化，Makefile 保留制表符。
 - 语言标识用 `cpp`、`bash`、`make`、`python`；不开启 `mathescape`、`texcomments`、`escapeinside`。

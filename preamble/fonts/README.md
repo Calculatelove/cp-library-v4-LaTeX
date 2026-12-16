@@ -1,6 +1,6 @@
 # 单色符号字体
 
-`NotoEmoji-Regular.ttf` 是 Noto Emoji 可变字体的 `wght=400` 静态实例，保留完整字符集，供三版的 `⭐`（U+2B50）和 `🚩`（U+1F6A9）使用，映射写在 `../shared/fonts.tex`。字体通过相对项目根目录的路径加载，无需安装到系统；不要删除同目录的 `OFL-NotoEmoji.txt`（SIL OFL 1.1）。没有用彩色字体或图片替代。
+`NotoEmoji-Regular.ttf` 是 Noto Emoji 可变字体的 `wght=400` 静态实例，保留完整字符集，供两版的 `⭐`（U+2B50）和 `🚩`（U+1F6A9）使用，映射写在 `../shared/fonts.tex`。字体通过相对项目根目录的路径加载，无需安装到系统；不要删除同目录的 `OFL-NotoEmoji.txt`（SIL OFL 1.1）。没有用彩色字体或图片替代。
 
 ## 来源与生成
 

@@ -1,6 +1,6 @@
 # 排版样张操作指南
 
-样张使用人工示例检验实际竖版、横版和代码版，不引用 `contents/` 正文。改动与验收范围以 `../AGENTS.md` 的分级表为准；本指南用于选择和运行样张。
+样张使用人工示例检验实际竖版和横版，不引用 `contents/` 正文。改动与验收范围以 `../AGENTS.md` 的分级表为准；本指南用于选择和运行样张。
 
 ## 选择样张
 
@@ -18,7 +18,7 @@
 | 双栏图片宽度 | 横版 `images` |
 | 字体、正文密度与整体版式 | 竖版和横版的 `preview` |
 
-未标版本的样张在竖版、横版均有。代码版复用横版布局，只保留独立的扉页样张；代码版专用覆盖的验收要求见 `../AGENTS.md`。
+未标版本的样张在竖版、横版均有。
 
 ## 编译与检查
 
@@ -30,7 +30,6 @@
 scripts/check.sh --full
 bash preamble/tests/portrait/run.sh preview syntax-colors block-spacing
 bash preamble/tests/landscape/run.sh code-cards interfaces
-bash preamble/tests/code/run.sh
 ```
 
 `--full` 运行快速检查并编译各版常用样张。编译调用 `scripts/xelatex-converge.sh --quiet --strict`；缺字、Overfull、字体替换或页眉高度不足会导致失败。PDF、日志和缓存写入 `preamble/tests/build/<组名>/`，失败时也保留，排查方法见 `scripts/README.md`。
@@ -56,6 +55,6 @@ pdftoppm -scale-to 1600 -png preamble/tests/build/portrait/preview.pdf preamble/
 
 ## 修改样张
 
-`portrait/`、`landscape/`、`code/` 存放各版样张和运行入口。各版共用的样张正文、代码和配图放在 `fixtures/`；共用正文不能单独编译，修改后检查实际引用它的版本。不要为单处使用的正文增加包装文件。
+`portrait/`、`landscape/` 存放各版样张和运行入口。各版共用的样张正文、代码和配图放在 `fixtures/`；共用正文不能单独编译，修改后检查实际引用它的版本。不要为单处使用的正文增加包装文件。
 
 `fixtures/` 中的 `.commit` 资源模拟提交信息，保持四行：日期、短哈希、提交说明、`clean` 或 `dirty`。内容原样读取，不做 TeX 转义。资源路径相对项目根目录，保留中文、空格与大小写；产物只写入 `build/`。

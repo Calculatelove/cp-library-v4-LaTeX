@@ -9,15 +9,14 @@
 | `packages.tex` | 加载宏包并维护加载顺序：中文、OpenType 数学、图片、颜色、删除线、页面与分栏、标题、页眉、列表、目录、minted、tcolorbox 与超链接 |
 | `layout-portrait.tex` | 竖版参数，以及一级标题前分页、页眉取当前一级标题、目录标题居中等竖版专用的做法 |
 | `layout-landscape.tex` | 横版参数；双栏机制由 `shared/twocolumn.tex` 提供 |
-| `layout-code.tex` | 载入横版布局；代码版差异在载入后覆盖 |
-| `shared/` | 各版复用的实现：字体、配色、段落与列表、目录条目、双栏机制（仅横版与代码版载入）、代码样式与扉页，见其 README |
+| `shared/` | 两版复用的实现：字体、配色、段落与列表、目录条目、双栏机制（仅横版载入）、代码样式与扉页，见其 README |
 | `mystyle.tex` | 四个自定义接口，见下文 |
 | `fonts/` | 项目内的单色符号字体及其许可，见其 README |
 | `tests/` | 排版样张与目视检查方法，见其 README |
 
 ## 载入方式
 
-三个入口依次加载：
+两个入口依次加载：
 
 ```latex
 \input{preamble/packages.tex}
@@ -25,16 +24,15 @@
 \input{preamble/mystyle.tex}
 ```
 
-横版、代码版把第二行换成 `layout-landscape.tex`、`layout-code.tex`。竖版、横版布局载入共用实现，代码版通过横版布局复用；依赖见 `shared/README.md`。入口中与排版有关的只有这三行。所有路径相对项目根目录，加载本目录的文件不会切换工作目录。宏包能加载，不等于接口或整本笔记能编译。
+横版把第二行换成 `layout-landscape.tex`。竖版、横版布局各自载入共用实现；依赖见 `shared/README.md`。入口中与排版有关的只有这三行。所有路径相对项目根目录，加载本目录的文件不会切换工作目录。宏包能加载，不等于接口或整本笔记能编译。
 
-## 三个版本
+## 两个版本
 
 视觉参数的具体取值以各版布局、共用实现和 `mystyle.tex` 为准，这里只记录结构、行为与设计理由。
 
 - 竖版：A4 纵向单栏。一级标题另起页；章首页无页眉，其他页的页眉为当前一级标题；页码居中。目录单栏，标题居中。
 - 横版：A4 横向双栏。章节在栏内连续排版，章末不平衡两栏；页眉为页顶所在的一级标题。目录单独起页，标题通栏居中，条目分两栏。
-- 代码版：版式同横版，只收录代码及其所属标题；入口由 `scripts/generate-code.py` 生成，见 `scripts/README.md`。
-- 三版都有扉页：书名、英文书名、作者、配图，以及底部的仓库地址与最新一次提交的信息。外观在 `shared/titlepage.tex`，各版用 `\TitlePageSetup` 给出版面参数；书名等元信息写在入口。
+- 两版都有扉页：书名、英文书名、作者、配图，以及底部的仓库地址与最新一次提交的信息。外观在 `shared/titlepage.tex`，各版用 `\TitlePageSetup` 给出版面参数；书名等元信息写在入口。
 
 ## 自定义接口
 
@@ -55,7 +53,7 @@
 
 - 字体：中文正文用宋体 Songti SC，正文粗体用宋体 Bold；标题与导航用苹方 PingFang SC，粗体为 Semibold；西文正文用 Latin Modern Roman 的静态字形；数学用 Latin Modern Math，空集单独使用 New Computer Modern Math 的圆形字形（用户确认，`shared/fonts.tex`）。
 - 中文双引号（用户确认）：保留正文输入的 `“”`，在正文罗马字体族中按西文半角左右标点处理，使用 Latin Modern Roman 的对应字重与字形；宋体引号偏小，用户更喜欢双反引号写法的效果。规则同时适用于列表、引用块、高亮及宋体目录条目；苹方标题、导航、代码卡片标题与 Maple 行内代码、代码块保留原分类。按字体选择局部切换，不逐个环境打补丁，也不全局改变其他标点（`shared/fonts.tex`）。
-- 代码字体：代码块与行内代码都用 Maple Mono NF CN，关闭连字、启用字形变体；代码正文字号三版统一。普通 minted 片段默认不显示行号，长行折行（`shared/fonts.tex`、`shared/code.tex`）。标题栏用苹方 Medium（`shared/code-card.tex`）。
+- 代码字体：代码块与行内代码都用 Maple Mono NF CN，关闭连字、启用字形变体；代码正文字号两版统一。普通 minted 片段默认不显示行号，长行折行（`shared/fonts.tex`、`shared/code.tex`）。标题栏用苹方 Medium（`shared/code-card.tex`）。
 - 行号（用户确认）：仅 `\InputCode` 在卡片左边框外悬挂行号，沿用代码字体，正体、灰色、右对齐；不压缩代码宽度，便于双栏查阅。每个文件从 1 开始，空行也显示编号，折行只在首个视觉行显示编号，跨页与跨栏连续（`shared/code-card.tex`）。
 - 代码配色：名称与标点用深灰，关键字、类型、数字、预处理与内建名称（如 C++ 的 `true`、Bash 的 `echo`）用灰蓝，字符串用灰绿，注释用灰色。不用斜体，也不用粗体区分 token；C++ 另补充若干标准库与整数别名类型名，清单见 `shared/code.tex`（`shared/colors.tex`）。
 - 标题：竖版的四、五级标题与正文同字号，用苹方 Semibold 独立成行（`layout-portrait.tex`）。
@@ -65,9 +63,9 @@
 - 目录：显示到三级；书签到五级，初始只显示一级（二至五级闭合）。一级用苹方 Semibold；二、三级用宋体配 Latin Modern Roman，带点线；缩进随层级递增，并按中文字宽度计算；父条目不与首个子条目分开（`shared/toc.tex`）。
 - 正文外部链接使用灰蓝色（用户确认）；目录与扉页链接保留原有外观（`shared/colors.tex`、`shared/titlepage.tex`）。
 - 双栏：保留较宽松的 `emergencystretch`，取值理由见 `layout-landscape.tex` 的注释；页眉显示页顶所在的章；`\textwidth` 按当前栏宽解释（`layout-landscape.tex`、`shared/twocolumn.tex`）。
-- 扉页（用户确认）：三版保留同字号、同间距的居中标题区，配图区尺寸与作者到配图的间距统一，仅以外围留白适应纸张方向，使书名与配图的视觉分量一致。提交信息为眉题式三行，不用“·”串联；横版、代码版居中竖排；代码版书名后悬挂“（代码版）”，不参与居中（`shared/titlepage.tex`、`layout-<版本>.tex`）。
+- 扉页（用户确认）：两版保留同字号、同间距的居中标题区，配图区尺寸与作者到配图的间距统一，仅以外围留白适应纸张方向，使书名与配图的视觉分量一致。提交信息为眉题式三行，不用“·”串联；横版居中竖排（`shared/titlepage.tex`、`layout-<版本>.tex`）。
 - 提交哈希链接（用户确认）：入口用 `\RepositoryURL` 给出仓库地址时，扉页的短哈希链接到 `<仓库地址>/commit/<短哈希>`；只有哈希可点，外观不变，有未提交修改时也链接，不写地址则不加链接。不另输出完整哈希：短哈希已能定位提交（详见 `shared/titlepage.tex` 的注释）。
-- 仓库地址行（用户确认）：设了 `\RepositoryURL` 时，底部信息区首行为 Nerd Fonts 的 GitHub 标志 `oct-mark_github`（U+F408，GitHub 官方 Octicons 中的圆形标志）加去掉 `https://` 的地址，与日期同用等宽字体和次要灰，整行链接到仓库；标志与地址作为整体居中，不像“（代码版）”那样悬挂。没有提交信息时只显示这一行（等宽与不悬挂的理由见 `shared/titlepage.tex` 的注释）。
+- 仓库地址行（用户确认）：设了 `\RepositoryURL` 时，底部信息区首行为 Nerd Fonts 的 GitHub 标志 `oct-mark_github`（U+F408，GitHub 官方 Octicons 中的圆形标志）加去掉 `https://` 的地址，与日期同用等宽字体和次要灰，整行链接到仓库；标志与地址作为整体居中，不向左悬挂。没有提交信息时只显示这一行（等宽与不悬挂的理由见 `shared/titlepage.tex` 的注释）。
 - 底部信息区间距（用户确认）：地址行与提交信息之间的留白大于提交信息内部的留白，使眉题与它标注的两行成一组，眉题下不额外加距，免得眉题悬在两组之间；含未提交修改时，为标签细框补偿上下间距，使视觉留白与没有标签时接近（取值见 `shared/titlepage.tex`）。
 
 另有两项实现选择：算子与 `\mathrm` 使用数学字体、`\text` 使用正文字体，以统一公式字形；⭐、🚩 映射到项目内的单色 Noto Emoji 字体，旧的 emoji 处理方式不再恢复。原因见 `shared/fonts.tex` 的注释与 `fonts/README.md`。

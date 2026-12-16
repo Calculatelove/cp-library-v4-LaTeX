@@ -1,4 +1,4 @@
-# 把 site/index.html 与最新 Release 的三版 PDF 一起部署到 GitHub Pages。
+# 把 site/index.html 与最新 Release 的两版 PDF 一起部署到 GitHub Pages。
 # PDF 只来自 Release，不进 Git；操作说明见 scripts/README.md。
 name: Pages
 
@@ -42,9 +42,10 @@ jobs:
           echo "最新 Release：${tag}"
           mkdir _site
           cp site/index.html _site/
-          gh release download "$tag" --repo "$GITHUB_REPOSITORY" --pattern 'main-*.pdf' --dir _site
-          # 三版缺一或与 Release 记录的 SHA-256 不符时失败，网站保留上一次部署。
-          for name in main-portrait.pdf main-landscape.pdf main-code.pdf; do
+          gh release download "$tag" --repo "$GITHUB_REPOSITORY" \
+            --pattern 'main-portrait.pdf' --pattern 'main-landscape.pdf' --dir _site
+          # 两版缺一或与 Release 记录的 SHA-256 不符时失败，网站保留上一次部署。
+          for name in main-portrait.pdf main-landscape.pdf; do
             if [[ ! -s "_site/${name}" ]]; then
               echo "::error::Release ${tag} 缺少附件 ${name}"
               exit 1

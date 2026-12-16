@@ -68,14 +68,14 @@
   }
   .repo:hover, .file:hover { color: var(--accent); }
 
-  /* 分段控件：三段等宽，选中块滑到当前版本。 */
+  /* 分段控件：两段等宽，选中块滑到当前版本。 */
   .seg {
-    position: relative; display: grid; grid-template-columns: repeat(3, 1fr);
+    position: relative; display: grid; grid-template-columns: repeat(2, 1fr);
     padding: 2px; border-radius: 9px; background: var(--seg-track);
   }
   .seg::before {
     content: ""; position: absolute; top: 2px; bottom: 2px; left: 2px;
-    width: calc((100% - 4px) / 3); border-radius: 7px;
+    width: calc((100% - 4px) / 2); border-radius: 7px;
     background: var(--seg-thumb); box-shadow: var(--seg-shadow);
     transform: translateX(calc(var(--i, 0) * 100%));
     transition: transform 0.25s cubic-bezier(0.25, 0.1, 0.25, 1);
@@ -121,7 +121,6 @@
   <nav class="seg" aria-label="版本">
     <a href="main-portrait.pdf" data-edition="portrait">竖版</a>
     <a href="main-landscape.pdf" data-edition="landscape">横版</a>
-    <a href="main-code.pdf" data-edition="code">代码版</a>
   </nav>
   <a class="file" href="main-portrait.pdf" target="_blank" rel="noopener" title="在新标签页单独打开">main-portrait.pdf</a>
 </header>
@@ -130,11 +129,10 @@
   <div class="list">
     <a href="main-portrait.pdf"><b>竖版</b><span>main-portrait.pdf</span></a>
     <a href="main-landscape.pdf"><b>横版</b><span>main-landscape.pdf</span></a>
-    <a href="main-code.pdf"><b>代码版</b><span>main-code.pdf</span></a>
   </div>
 </main>
 <script>
-  // 三版各用一个 iframe 内嵌浏览器自带的阅读器：首次选中时加载，之后只切换显示，
+  // 两版各用一个 iframe 内嵌浏览器自带的阅读器：首次选中时加载，之后只切换显示，
   // 不重新加载，各版停留的位置随之保留。地址的 hash 记录当前版本，便于分享。
   if (!document.documentElement.classList.contains("no-embed")) {
     const seg = document.querySelector(".seg");

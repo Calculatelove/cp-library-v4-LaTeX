@@ -2,7 +2,7 @@
 
 本目录存放章节以外的素材文件，例如扉页配图，不放 `.tex` 代码。扉页外观代码在 `preamble/shared/titlepage.tex`，章节图片仍放在 `contents/` 各大类的 `figures/`。
 
-三版扉页共用一张配图，由用户提供，用的是哪个文件以 `main-portrait.tex`、`main-landscape.tex` 中 `\TitlePageImage` 的路径为准；代码版入口由 `scripts/generate-code.py` 以横版入口为模板生成，沿用同一路径。本文不逐个记录目录中的图片（用户确认）：配图可能经常更换，逐个记录很快会过时。
+两版扉页共用一张配图，由用户提供，用的是哪个文件以 `main-portrait.tex`、`main-landscape.tex` 中 `\TitlePageImage` 的路径为准。本文不逐个记录目录中的图片（用户确认）：配图可能经常更换，逐个记录很快会过时。
 
 ## 使用规则
 

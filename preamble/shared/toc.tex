@@ -1,6 +1,6 @@
-% 三版共用的标题编号、目录条目与书签设置，由各版布局在设置字号之后 \input。
-% 目录标题及目录前后的分页由各版负责：竖版用 tocloft 的标题设置，双栏版本见 shared/twocolumn.tex。
-% 每次排目录前须把 \BookTOCPreviousLevel 清零：竖版在布局中挂钩，双栏版本在重定义的 \tableofcontents 中清零。
+% 两版共用的标题编号、目录条目与书签设置，由各版布局在设置字号之后 \input。
+% 目录标题及目录前后的分页由各版负责：竖版用 tocloft 的标题设置，横版见 shared/twocolumn.tex。
+% 每次排目录前须把 \BookTOCPreviousLevel 清零：竖版在布局中挂钩，横版在重定义的 \tableofcontents 中清零。
 
 % 保留原文的 0xPQ 编号：只关闭章节标题的自动编号。
 \setcounter{secnumdepth}{-1}

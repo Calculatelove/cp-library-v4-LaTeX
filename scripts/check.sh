@@ -36,7 +36,7 @@ step() {
 
 step '单元测试与入口一致性' python3 -B -m unittest discover -s scripts/tests
 if [[ "$full" == true ]]; then
-    for group in portrait landscape code; do
+    for group in portrait landscape; do
         step "编译 $group 样张" bash "preamble/tests/$group/run.sh"
     done
 fi

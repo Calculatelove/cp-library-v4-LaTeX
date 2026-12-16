@@ -4,7 +4,7 @@
 
 ## 项目目标
 
-C.L. 的算法竞赛第四版笔记，已由 Markdown 迁移为 LaTeX，内容侧重结论、Trick 与代码模板。正文与代码由用户撰写，agent 协助排版、构建与检查。同一套正文输出三版：竖版（A4 纵向单栏）、横版（A4 横向双栏）、代码版（只收录代码及其所属标题，版式同横版）。
+C.L. 的算法竞赛第四版笔记，已由 Markdown 迁移为 LaTeX，内容侧重结论、Trick 与代码模板。正文与代码由用户撰写，agent 协助排版、构建与检查。同一套正文输出两版：竖版（A4 纵向单栏）、横版（A4 横向双栏）。
 
 ## 维护原则（用户确认）
 
@@ -22,14 +22,14 @@ C.L. 的算法竞赛第四版笔记，已由 Markdown 迁移为 LaTeX，内容�
 
 ## 关键结构
 
-- 入口：`main-portrait.tex`、`main-landscape.tex` 手写，除布局一行外逐行相同。代码版入口由 `scripts/generate-code.py` 在构建时以横版为模板生成到 `build/code/main-code.tex`，不手改、不入 Git（用户确认）。
+- 入口：`main-portrait.tex`、`main-landscape.tex` 手写，除布局一行外逐行相同。
 - 入口只含：不带排版选项的文档类声明；依次 `\input` 的 `preamble/packages.tex`、`preamble/layout-<版本>.tex`、`preamble/mystyle.tex`；标题、作者、日期、英文书名、扉页配图等元信息；`\maketitle`、`\tableofcontents` 与章节。某版确需不同的设置放进该版布局。
 - 正文：章节在 `contents/0xP0 类名/`，代码在各大类的 `code/`，图片在 `figures/`；章节文件只含正文。
-- 导言区：各版参数在 `layout-<版本>.tex`，三版共用的实现在 `preamble/shared/`，四个自定义接口在 `mystyle.tex`。
+- 导言区：各版参数在 `layout-<版本>.tex`，两版共用的实现在 `preamble/shared/`，四个自定义接口在 `mystyle.tex`。
 - 不创建 `setup.tex`、合并各版参数的 `layout-common.tex`、`contents/chapters.tex`、`contents/code-index.tex` 或顶层的 `tests/` 目录（工具测试在 `scripts/tests/`，样张在 `preamble/tests/`），也不加 `\InputChapter` 之类的封装；`contents/` 下不建 README 等说明文件。
 - 从根目录编译，路径一律相对项目根目录；保留真实文件名，包括中文、空格与大小写。
 - 产物在被 Git 忽略的 `build/`：最终 PDF 在顶层，辅助文件在 `<版本>/`；PDF 由用户提交后自行编译，发布到 GitHub Release。
-- 网页：`site/index.html`，由 `.github/workflows/pages.yml` 连同最新 Release 的三版 PDF 部署到 GitHub Pages；PDF 不提交进 Git。
+- 网页：`site/index.html`，由 `.github/workflows/pages.yml` 连同最新 Release 的两版 PDF 部署到 GitHub Pages；PDF 不提交进 Git。
 
 ## 任务导航
 
@@ -39,15 +39,15 @@ C.L. 的算法竞赛第四版笔记，已由 Markdown 迁移为 LaTeX，内容�
 | 将 LaTeX 笔记转换为博客用 Markdown | `WRITING.md`、[convert-markdown/README.md](convert-markdown/README.md)（本地转换工作区，被 Git 忽略） |
 | `preamble/` 中的排版 | `preamble/AGENTS.md`、`preamble/README.md`；改 `shared/` 另读 `preamble/shared/README.md` |
 | 样张与 PDF 目视检查 | `preamble/tests/README.md` |
-| 构建、生成与检查脚本 | `scripts/README.md` |
+| 构建与检查脚本 | `scripts/README.md` |
 | `site/` 网页与 Pages 部署 | `scripts/README.md` |
 | 扉页配图、项目内字体 | `assets/README.md`、`preamble/fonts/README.md` |
 
 ## 验证入口
 
-- `scripts/check.sh`：单元测试，含手写入口一致性和代码版收录检查；每次改动后运行。
+- `scripts/check.sh`：单元测试，含两个手写入口一致性检查；每次改动后运行。
 - `scripts/check.sh --full`：另编译常用样张并检查日志，PDF 以目视验收为主（用户确认），不重建整书。
-- `./run.sh [portrait|landscape|code|all]`：构建整书，默认竖版；结束时打印末轮警告汇总。用法见 `scripts/README.md`；排版改动按 `preamble/AGENTS.md` 的分级范围验收。
+- `./run.sh [portrait|landscape|all]`：构建整书，默认竖版；结束时打印末轮警告汇总。用法见 `scripts/README.md`；排版改动按 `preamble/AGENTS.md` 的分级范围验收。
 - 不用根目录单轮 XeLaTeX 代替脚本，以免污染根目录或留下未收敛的产物。依赖 XeLaTeX 与 `latexminted`，不开启不受限 shell escape。
 - 用户的终端是 UTF-8 区域设置，脚本由 macOS 自带的 bash 3.2 执行；agent 的终端若是 C 区域设置，验证时加 `LC_ALL=zh_CN.UTF-8`。
 - 编译通过不等于验收通过，还要检查 PDF 的标题、颜色范围、缺字、溢出、代码内容与跨页。汇报时分清已完成、未实现、未验证。
