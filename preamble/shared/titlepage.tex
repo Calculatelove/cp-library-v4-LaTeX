@@ -14,7 +14,7 @@
 \newcommand*{\TitlePageImage}[1]{\gdef\BookTitlePage@Image{#1}}
 \let\BookTitlePage@EnglishTitle\@empty
 \let\BookTitlePage@Image\@empty
-% 同步书名与作者到 PDF 文档属性；未设置的样张跳过，避免展开默认报错。
+% 同步书名与作者到 PDF 文档属性；未设置时跳过，避免展开默认报错。
 \let\BookTitlePage@DefaultTitle\@title
 \let\BookTitlePage@DefaultAuthor\@author
 \AtBeginDocument{%

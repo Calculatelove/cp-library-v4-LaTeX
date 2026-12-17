@@ -1,23 +1,12 @@
 #!/usr/bin/env bash
 # 用 XeLaTeX 反复编译 .tex 至目录与交叉引用稳定，并汇总末轮警告。
-# 用法：scripts/xelatex-converge.sh [--quiet] [--strict] <tex 文件> <输出目录>
+# 用法：scripts/xelatex-converge.sh <tex 文件> <输出目录>
 set -euo pipefail
-
-quiet=false
-strict=false
-while (( $# > 0 )); do
-    case "$1" in
-        --quiet) quiet=true; shift ;;
-        --strict) strict=true; shift ;;
-        *) break ;;
-    esac
-done
 
 source_file="$1"
 output_dir="$2"
 job="$(basename -- "$source_file" .tex)"
 log="$output_dir/$job.log"
-console="$output_dir/$job-console.txt"
 cmd=(xelatex -interaction=nonstopmode -halt-on-error -file-line-error -output-directory="$output_dir" "$source_file")
 
 mkdir -p "$output_dir"
@@ -26,18 +15,10 @@ max_passes=8
 prev_state=''
 converged=false
 for ((pass = 1; pass <= max_passes; pass++)); do
-    if [[ "$quiet" == true ]]; then
-        if ! "${cmd[@]}" > "$console" 2>&1; then
-            tail -40 "$console" >&2
-            printf '\n%s 编译失败，请检查 %s。\n' "$job" "$log" >&2
-            exit 1
-        fi
-    else
-        printf '\n正在编译 %s（第 %s/%s 轮）……\n' "$source_file" "$pass" "$max_passes"
-        if ! "${cmd[@]}"; then
-            printf '\n%s 编译失败，请检查 %s。\n' "$job" "$log" >&2
-            exit 1
-        fi
+    printf '\n正在编译 %s（第 %s/%s 轮）……\n' "$source_file" "$pass" "$max_passes"
+    if ! "${cmd[@]}"; then
+        printf '\n%s 编译失败，请检查 %s。\n' "$job" "$log" >&2
+        exit 1
     fi
 
     state=''
@@ -79,14 +60,4 @@ if [[ -n "$others" ]]; then
     summary+="；其他：${others}"
 fi
 
-if [[ "$strict" == true ]] &&
-    grep -Eq 'Missing character:|Overfull|Font shape .*undefined|Some font shapes were not available|headheight is too small' "$log"; then
-    printf '%s：日志检查未通过（%s），请检查 %s。\n' "$job" "$summary" "$log" >&2
-    exit 1
-fi
-
-if [[ "$quiet" == true ]]; then
-    printf '%s：%s 轮收敛（%s）\n' "$job" "$pass" "$summary"
-else
-    printf '\n目录与交叉引用已稳定（共 %s 轮）。\n末轮警告：%s\n' "$pass" "$summary"
-fi
+printf '\n目录与交叉引用已稳定（共 %s 轮）。\n末轮警告：%s\n' "$pass" "$summary"

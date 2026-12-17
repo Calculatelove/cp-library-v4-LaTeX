@@ -1,6 +1,4 @@
 .DS_Store
-__pycache__/
-/preamble/tests/build/
 /build/
 /convert-markdown/
 commit-manual.md

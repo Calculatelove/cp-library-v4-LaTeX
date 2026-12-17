@@ -3,9 +3,30 @@
 set -euo pipefail
 SECONDS=0
 
+check_entries() {
+    local portrait_layout='\input{preamble/layout-portrait.tex}'
+    local landscape_layout='\input{preamble/layout-landscape.tex}'
+    local portrait_count landscape_count
+    portrait_count="$(grep -cxF "$portrait_layout" main-portrait.tex || true)"
+    landscape_count="$(grep -cxF "$landscape_layout" main-landscape.tex || true)"
+    if (( portrait_count != 1 || landscape_count != 1 )); then
+        printf '入口检查失败：main-portrait.tex 与 main-landscape.tex 必须各自恰好引用一次对应布局文件。\n' >&2
+        exit 1
+    fi
+    if ! diff -u \
+        <(sed 's|^\\input{preamble/layout-portrait\.tex}$|\\input{preamble/layout-landscape.tex}|' main-portrait.tex) \
+        main-landscape.tex >&2; then
+        printf '入口检查失败：main-portrait.tex 与 main-landscape.tex 除布局行外不一致。\n' >&2
+        exit 1
+    fi
+}
+
 case "${1:-portrait}" in
     portrait|landscape) targets=("${1:-portrait}") ;;
-    all) targets=(portrait landscape) ;;
+    all)
+        check_entries
+        targets=(portrait landscape)
+        ;;
     *)
         printf '用法：./run.sh [portrait|landscape|all]\n' >&2
         exit 1
