@@ -236,7 +236,7 @@ for (int j = 1; j <= primeCount; j ++) {
 \[
 \begin{gathered}
 \gcd(a, b) = p_1^{\min(c_1, d_1)}p_2^{\min(c_2, d_2)} \dots \\
-\mathrm{lcm}(a, b) = p_1^{\max(c_1, d_1)}p_2^{\max(c_2, d_2)} \dots
+\operatorname{lcm}(a, b) = p_1^{\max(c_1, d_1)}p_2^{\max(c_2, d_2)} \dots
 \end{gathered}
 \]
 在唯一分解角度下，\textbf{gcd 相当于是对每个指数取 min，lcm 相当于是对每个指数取 max}。
@@ -254,9 +254,9 @@ for (int j = 1; j <= primeCount; j ++) {
 \Highlight{lcm 的简单性质}：
 
 \begin{itemize}
-    \item $\mathrm{lcm}(a_1, \dots, a_n) = \mathrm{lcm}(|a_1|, \dots, |a_n|)$。
-    \item $\mathrm{lcm}(a, 1) = \mathrm{lcm}(a, a) = |a|$。
-    \item $\mathrm{lcm}(ma_1, \dots, ma_n) = |m| \operatorname{lcm}(a_1, \dots, a_n)$。
+    \item $\operatorname{lcm}(a_1, \dots, a_n) = \operatorname{lcm}(|a_1|, \dots, |a_n|)$。
+    \item $\operatorname{lcm}(a, 1) = \operatorname{lcm}(a, a) = |a|$。
+    \item $\operatorname{lcm}(ma_1, \dots, ma_n) = |m| \operatorname{lcm}(a_1, \dots, a_n)$。
 \end{itemize}
 
 \subsubsection{gcd 和 lcm 的常见恒等式}
@@ -273,12 +273,12 @@ for (int j = 1; j <= primeCount; j ++) {
 \[
 \begin{gathered}
 \gcd(a, b, c) = \gcd(\gcd(a, b), c) \\
-\mathrm{lcm}(a, b, c) = \mathrm{lcm}(\mathrm{lcm}(a, b), c)
+\operatorname{lcm}(a, b, c) = \operatorname{lcm}(\operatorname{lcm}(a, b), c)
 \end{gathered}
 \]
 该式子扩展到任意多元仍然成立。
 
-于是可以使用恒等式 $\mathrm{lcm}(a, b) = \frac{ab}{\gcd(a, b)}$，用来求解 $\mathrm{lcm}(a, b, c)$，以及 $\mathrm{lcm}(a_1, \dots, a_n)$。
+于是可以使用恒等式 $\operatorname{lcm}(a, b) = \frac{ab}{\gcd(a, b)}$，用来求解 $\operatorname{lcm}(a, b, c)$，以及 $\operatorname{lcm}(a_1, \dots, a_n)$。
 
 \Highlight{gcd 对乘法的分配律}：
 \[
@@ -1168,14 +1168,14 @@ x \equiv a' \pmod{m'}
 
 \end{itemize}
 
-简单推导：$\mathrm{ord}_m(a^k) = \frac{\mathrm{lcm}(\mathrm{ord}_m(a), k)}{k}$。
+简单推导：$\mathrm{ord}_m(a^k) = \frac{\operatorname{lcm}(\mathrm{ord}_m(a), k)}{k}$。
 
 \begin{itemize}
     \item 若 $a\perp m, b\perp m$，则
     \[
-    \frac{\mathrm{lcm}(\mathrm{ord}_m(a), \mathrm{ord}_m(b))}{\gcd(\mathrm{ord}_m(a), \mathrm{ord}_m(b))} \mid
+    \frac{\operatorname{lcm}(\mathrm{ord}_m(a), \mathrm{ord}_m(b))}{\gcd(\mathrm{ord}_m(a), \mathrm{ord}_m(b))} \mid
     \mathrm{ord}_m(ab)
-    \mid \mathrm{lcm}(\mathrm{ord}_m(a), \mathrm{ord}_m(b))
+    \mid \operatorname{lcm}(\mathrm{ord}_m(a), \mathrm{ord}_m(b))
     \]
 
     \item 若 $a \perp m, b \perp m$，则
@@ -1185,7 +1185,7 @@ x \equiv a' \pmod{m'}
 
     \item 若 $a \perp m, b\perp m$，则总是存在满足 $c\perp m$ 的 $c$，使得
     \[
-    \mathrm{ord}_m(c) = \mathrm{lcm}(\mathrm{ord}_m(a), \mathrm{ord}_m(b))
+    \mathrm{ord}_m(c) = \operatorname{lcm}(\mathrm{ord}_m(a), \mathrm{ord}_m(b))
     \]
 \end{itemize}
 
@@ -1217,7 +1217,7 @@ y_B = \prod_{i \in B} p_i^{t_i}
 
 又由于 $x_A \perp y_B$，所以
 \[
-\mathrm{ord}_m(a^{x_B}b^{y_A}) = x_Ay_B = \prod p_i^{\max(s_i, t_i)} = \mathrm{lcm}(\mathrm{ord}_m(a), \mathrm{ord}_m(b))
+\mathrm{ord}_m(a^{x_B}b^{y_A}) = x_Ay_B = \prod p_i^{\max(s_i, t_i)} = \operatorname{lcm}(\mathrm{ord}_m(a), \mathrm{ord}_m(b))
 \]
 
 取 $c = a^{x_B}b^{y_A}$ 即可。

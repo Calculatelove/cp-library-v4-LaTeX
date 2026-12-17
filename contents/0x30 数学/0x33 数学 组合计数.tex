@@ -512,7 +512,7 @@ G_n = \mathrm{Fib}_{n - 1} \times a + \mathrm{Fib}_n \times b
     \item 一般情景：
     \begin{itemize}
         \item 对于质数 $p$ 以及任意正整数 $k$，有 $\pi(p^k) \mid p^{k - 1}\pi(p)$。
-        \item 对于 $m = \prod p_i^{c_i}$，有 $\pi(m) = \mathrm{lcm}\{ \pi(p_i^{c_i}) \}$，同时有 $\pi(m) \mid \mathrm{lcm}\{ p_i^{c_i - 1}\pi(p_i) \}$。
+        \item 对于 $m = \prod p_i^{c_i}$，有 $\pi(m) = \operatorname{lcm}\{ \pi(p_i^{c_i}) \}$，同时有 $\pi(m) \mid \operatorname{lcm}\{ p_i^{c_i - 1}\pi(p_i) \}$。
     \end{itemize}
 \end{itemize}
 
@@ -526,7 +526,7 @@ p - 1 & p \equiv \pm 1 \pmod 5\\
 2p + 2 & p \equiv \pm 2 \pmod 5
 \end{cases}
 \]
-然后将 $m$ 质因数分解成 $\prod p_i^{c_i}$，使用 $\mathrm{lcm}\{ p_i^{c_i - 1}g(p_i) \}$ 作为循环节即可（注意这并不是最小循环节，这个值在多数情况下已经够用了）。
+然后将 $m$ 质因数分解成 $\prod p_i^{c_i}$，使用 $\operatorname{lcm}\{ p_i^{c_i - 1}g(p_i) \}$ 作为循环节即可（注意这并不是最小循环节，这个值在多数情况下已经够用了）。
 
 \Highlight{求斐波那契数列循环节（矩阵 BSGS）}：
 
