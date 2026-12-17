@@ -42,13 +42,10 @@
 \cs_new_protected:Npn \BookInputCode #1#2
   {
     \file_parse_full_name:nNNN {#2} \l_tmpa_str \l_tmpb_str \l__book_code_ext_str
-    \use:e
-      {
-        \exp_not:N \BookCodeCard
-          { \exp_not:n {#1} }
-          { \str_tail:N \l__book_code_ext_str }
-          { \CurrentFilePath /code/ \tl_to_str:n {#2} }
-      }
+    \exp_args:Nnee \BookCodeCard
+      {#1}
+      { \str_tail:N \l__book_code_ext_str }
+      { \CurrentFilePath /code/ \tl_to_str:n {#2} }
   }
 \ExplSyntaxOff
 
