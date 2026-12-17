@@ -60,7 +60,7 @@ n = p_1^{c_1}p_2^{c_2}\dots p_t^{c_t}
 \]
 \end{quoteblock}
 
-\InputCode{cpp}{contents/0x30 数学/code/0x34 埃氏筛.cpp}
+\InputCode{0x34 埃氏筛.cpp}
 
 \subsubsection{线性筛}
 
@@ -72,7 +72,7 @@ n = p_1^{c_1}p_2^{c_2}\dots p_t^{c_t}
 
 由于线性筛每次只扩展一个最小质因子的结构，可以额外处理很多信息（例如筛出积性函数）。
 
-\InputCode{cpp}{contents/0x30 数学/code/0x34 线性筛.cpp}
+\InputCode{0x34 线性筛.cpp}
 
 \subsection{狄利克雷前缀和}
 
@@ -201,7 +201,7 @@ for (int j = 1; j <= primeCount; j ++) {
 
 \Highlight{Pollard-Rho 质因数分解}：如果要对 $n$ 进行质因数分解，先使用 Miller-Rabin 判断 $n$ 是否是质数，若 $n$ 为合数，则使用 Pollard-Rho 找出 $n$ 的一个非平凡因数 $d$，得到两个规模分别为 $d$ 和 $\frac{n}{d}$ 的子问题，递归进行求解。
 
-\InputCode{cpp}{contents/0x30 数学/code/0x34 素性测试与质因数分解（Miller-Rabin + Pollard-Rho）.cpp}
+\InputCode{0x34 素性测试与质因数分解（Miller-Rabin + Pollard-Rho）.cpp}
 
 \section{0x34\ 数学\ 初等数论-约数}
 \label{sec:0x34b}
@@ -386,7 +386,7 @@ int gcd(int a, int b) {
 
 更相减损术常用于计算高精度 gcd（因为“高精度取模”复杂度较高，“高精度减法”以及“高精除低精”复杂度较低）。
 
-\InputCode{cpp}{contents/0x30 数学/code/0x34 gcd（更相减损术）.cpp}
+\InputCode{0x34 gcd（更相减损术）.cpp}
 
 \subsubsection{求法 3：递推}
 
@@ -435,7 +435,7 @@ for (int i = 0; i <= n; i ++) {
 
 时间复杂度：预处理 $\mathcal{O}(n)$，查询 $\mathcal{O}(1)$。
 
-\InputCode{cpp}{contents/0x30 数学/code/0x34 gcd（基于值域预处理的快速 gcd）.cpp}
+\InputCode{0x34 gcd（基于值域预处理的快速 gcd）.cpp}
 
 \subsection{类欧几里得算法}
 
@@ -471,7 +471,7 @@ f(a, b, c, n) & = \sum_{i = 0}^n \left\lfloor \frac{ai + b}{c} \right\rfloor \\
 
 时间复杂度 $\mathcal{O}(\log \min(a, c))$。
 
-\InputCode{cpp}{contents/0x30 数学/code/0x34 类欧几里得算法.cpp}
+\InputCode{0x34 类欧几里得算法.cpp}
 
 \section{0x34\ 数学\ 初等数论-取整}
 \label{sec:0x34c}
@@ -724,7 +724,7 @@ for (int x = 1, nx; x <= h; x = nx + 1) {
     \item 其余满足 $i \neq\mathrm{low}_i$ 的 $i$，使用递推式 $f(i) = f(\mathrm{low}_i) \times f\left(\frac{i}{\mathrm{low}_i}\right)$ 计算函数值。
 \end{itemize}
 
-\InputCode{cpp}{contents/0x30 数学/code/0x34 线性筛筛积性函数.cpp}
+\InputCode{0x34 线性筛筛积性函数.cpp}
 
 \subsubsection{狄利克雷卷积}
 
@@ -853,7 +853,7 @@ T(n) & = T_0(m) + \sum_{k \in D_n, k > m} \mathcal{O}(\sqrt{k}) \\
 
 总结：预处理出 $f(x)$ 的前 $n^{\frac{2}{3}}$ 项及其前缀和，使用关于 $S\left( \left\lfloor \frac{n}{i} \right\rfloor \right)$ 的递推式求解 $S(n)$，并使用 \texttt{std::map} 记忆化。
 
-\InputCode{cpp}{contents/0x30 数学/code/0x34 杜教筛.cpp}
+\InputCode{0x34 杜教筛.cpp}
 
 \Highlight{杜教筛求莫比乌斯函数与欧拉函数前缀和}：
 
@@ -985,7 +985,7 @@ a \times a^{p - 2} \equiv 1 \pmod p
 
 时间复杂度 $\mathcal{O}(\log V)$。
 
-\InputCode{cpp}{contents/0x30 数学/code/0x34 单个逆元的求解.cpp}
+\InputCode{0x34 单个逆元的求解.cpp}
 
 \subsubsection{多个逆元的求解}
 
@@ -1007,7 +1007,7 @@ i^{-1} \equiv -\left\lfloor \frac{p}{i} \right\rfloor (p \bmod i)^{-1} \pmod p
 
 时间复杂度 $\mathcal{O}(n)$。
 
-\InputCode{cpp}{contents/0x30 数学/code/0x34 预处理线性逆元.cpp}
+\InputCode{0x34 预处理线性逆元.cpp}
 
 \subsection{线性同余方程}
 
@@ -1051,7 +1051,7 @@ ay + b\left(x - \left\lfloor \frac{a}{b} \right\rfloor y\right) = \gcd(a, b)
 
 可以证明，扩展欧几里得算法求出的可行解 $x, y$ 满足 $|x| \leq b, |y| \leq a$。
 
-\InputCode{cpp}{contents/0x30 数学/code/0x34 exgcd（扩展欧几里得算法）.cpp}
+\InputCode{0x34 exgcd（扩展欧几里得算法）.cpp}
 
 \Highlight{\textbf{二元一次不定方程 $ax + by = c$}}：
 
@@ -1121,7 +1121,7 @@ x \equiv a_n \pmod{m_n}
     \]
 \end{itemize}
 
-\InputCode{cpp}{contents/0x30 数学/code/0x34 CRT（中国剩余定理）.cpp}
+\InputCode{0x34 CRT（中国剩余定理）.cpp}
 
 \Highlight{\textbf{不保证模数两两互质}的一元线性同余方程组（扩展中国剩余定理，exCRT）}：
 
@@ -1142,7 +1142,7 @@ x = pm_1 + a_1 = qm_2 + a_2 \Longrightarrow m_1p - m_2q = a_2 - a_1
 \[
 x \equiv a' \pmod{m'}
 \]
-\InputCode{cpp}{contents/0x30 数学/code/0x34 exCRT（扩展中国剩余定理）.cpp}
+\InputCode{0x34 exCRT（扩展中国剩余定理）.cpp}
 
 \subsection{阶与原根}
 
@@ -1261,9 +1261,9 @@ g^{\frac{\varphi(m)}{p}} \not\equiv 1 \pmod m
 
 当我们已知其中一个原根 $g$ 时，可以根据 $g$ 生成其他所有的原根。对于所有满足 $1 \leq k \leq \varphi(m)$ 且 $\gcd(k, \varphi(m)) = 1$ 的 $k$，这些 $g^k \bmod m$ 不重不漏地覆盖了所有原根。
 
-\InputCode{cpp}{contents/0x30 数学/code/0x34 最小原根.cpp}
+\InputCode{0x34 最小原根.cpp}
 
-\InputCode{cpp}{contents/0x30 数学/code/0x34 所有原根.cpp}
+\InputCode{0x34 所有原根.cpp}
 
 \subsection{离散对数}
 
@@ -1296,7 +1296,7 @@ a^{iS} \equiv b \times a^j \pmod p
 
 时间复杂度 $\mathcal{O}(\sqrt{p})$。
 
-\InputCode{cpp}{contents/0x30 数学/code/0x34 BSGS（大步小步算法）.cpp}
+\InputCode{0x34 BSGS（大步小步算法）.cpp}
 
 \Highlight{\textbf{固定底数且不保证与模数互质}的高次同余方程 $a^x \equiv b \pmod{p}$（exBSGS）}：
 
@@ -1312,7 +1312,7 @@ a^{x - 1} \frac{a}{\gcd(a, p)} + k\frac{p}{\gcd(a, p)} = \frac{b}{\gcd(a, p)}
 
 否则一直递降直到 $\gcd(a, p') = 1$，此时得到一个\textbf{固定底数且与模数互质}的高次同余方程 $ra^x \equiv b' \pmod{p'}$，套用 BSGS。
 
-\InputCode{cpp}{contents/0x30 数学/code/0x34 exBSGS（扩展大步小步算法）.cpp}
+\InputCode{0x34 exBSGS（扩展大步小步算法）.cpp}
 
 \Highlight{\textbf{固定次数且模数为质数}的高次同余方程 $x^a \equiv b \pmod p$}：设 $p$ 的原根为 $g$，记 $x = g^c$（这里 $c$ 是未知数），问题转化为
 \[

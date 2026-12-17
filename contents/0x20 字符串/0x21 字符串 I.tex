@@ -102,7 +102,7 @@ Thue Morse 序列的规律：第 $x$ ($x \geq 0$) 位上的值等于 $\mathrm{po
 
 进一步，\textbf{$s[1 : i]$ 的所有 border 为 $\mathrm{next}_i, \mathrm{next}_{\mathrm{next}_i}, \dots$}
 
-\InputCode{cpp}{contents/0x20 字符串/code/0x21 kmp.cpp}
+\InputCode{0x21 kmp.cpp}
 
 \subsubsection{border 理论}
 
@@ -182,7 +182,7 @@ W, B + W, B^2 + W, \dots, B^k + W
 
 注意到单次枚举的次数为 $\max\{l + Z_l - 1\}$ 的增量，时间复杂度 $\mathcal{O}(n)$。
 
-\InputCode{cpp}{contents/0x20 字符串/code/0x21 Z-Algorithm.cpp}
+\InputCode{0x21 Z-Algorithm.cpp}
 
 \subsection{manacher}
 
@@ -212,9 +212,9 @@ W, B + W, B^2 + W, \dots, B^k + W
 
 注意到单次枚举的次数为 $\max\{k + p_k - 1\}$ 的增量，时间复杂度 $\mathcal{O}(n)$。
 
-\InputCode{cpp}{contents/0x20 字符串/code/0x21 manacher.cpp}
+\InputCode{0x21 manacher.cpp}
 
-\InputCode{cpp}{contents/0x20 字符串/code/0x21 manacher（奇偶分开考虑）.cpp}
+\InputCode{0x21 manacher（奇偶分开考虑）.cpp}
 
 \Highlight{反回文串}：对于长度为 $n$ 的字符串 $s$，若对于任意 $i \in [1, n]$ 均有 $s_i \neq s_{n - i + 1}$，则称 $s$ 为反回文串。
 
@@ -281,7 +281,7 @@ W, B + W, B^2 + W, \dots, B^k + W
 
 每一轮 $j$ 扫描的长度，不超过 $i$ 前进长度的两倍。时间复杂度 $\mathcal{O}(n)$。
 
-\InputCode{cpp}{contents/0x20 字符串/code/0x21 duval.cpp}
+\InputCode{0x21 duval.cpp}
 
 \Highlight{标准分解}：对于 Lyndon 串 $s$ ($|s| \geq 2$)，记 $s$ 的最长 Lyndon 真后缀为 $v$，此时 $s = uv$，记 $(u, v)$ 为 $s$ 的标准分解。
 
@@ -303,6 +303,6 @@ W, B + W, B^2 + W, \dots, B^k + W
 
 时间复杂度 $\mathcal{O}(n)$。
 
-\InputCode{cpp}{contents/0x20 字符串/code/0x21 最小表示法.cpp}
+\InputCode{0x21 最小表示法.cpp}
 
 \subsection{带通配符的字符串匹配}

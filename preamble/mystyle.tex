@@ -6,8 +6,8 @@
   \endgroup
 }
 
-% 代码卡片（实现见 shared/code-card.tex）
-\NewDocumentCommand{\InputCode}{o m m}{\BookInputCode{#1}{#2}{#3}}
+% 代码卡片，显示名默认为文件名（实现见 shared/code-card.tex）
+\NewDocumentCommand{\InputCode}{O{#2} m}{\BookInputCode{#1}{#2}}
 
 % 可跨页引用块
 \definecolor{QuoteBlockBackground}{HTML}{F7F7F7}

@@ -143,7 +143,7 @@ xor 卷积的正变换，其变换系数 $c(i, j) = (-1)^{\mathrm{popcount}(i \o
 
 xor 卷积的 IDWT 相较于 DWT，每一位的变换系数需要乘以 $\frac{1}{2}$，一共有 $m$ 位，总共的影响为 $\frac{1}{2^m} = \frac{1}{n}$。所以 xor 卷积的 IDWT 只需套用 DWT 的模板，最后乘以 $\frac{1}{n}$ 即可。
 
-\InputCode{cpp}{contents/0x30 数学/code/0x32 FWT.cpp}
+\InputCode{0x32 FWT.cpp}
 
 \subsection{子集 dp}
 
@@ -218,7 +218,7 @@ C_s = \sum_{p + q = s}A_p \operatorname{or} B_q
 
 时间复杂度 $\mathcal{O}(m^22^m)$，空间复杂度 $\mathcal{O}(m2^m)$。
 
-\InputCode{cpp}{contents/0x30 数学/code/0x32 子集卷积.cpp}
+\InputCode{0x32 子集卷积.cpp}
 
 \Highlight{半在线子集卷积}：已知序列 $g_0, \dots, g_{2^m - 1}$，求出 $f_0, \dots, f_{2^m - 1}$，其中对于 $k > 0$ 满足
 \[
@@ -230,4 +230,4 @@ f_k = \sum_{i \operatorname{or} j = k, i \operatorname{and} j = \varnothing} f_i
 
 时间复杂度 $\mathcal{O}(m^22^m)$，空间复杂度 $\mathcal{O}(m2^m)$。
 
-\InputCode{cpp}{contents/0x30 数学/code/0x32 半在线子集卷积.cpp}
+\InputCode{0x32 半在线子集卷积.cpp}

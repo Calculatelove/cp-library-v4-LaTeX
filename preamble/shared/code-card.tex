@@ -38,14 +38,21 @@
           { ##1\penalty200\relax }
       }
   }
-\cs_new_protected:Npn \BookCodePrintFilename #1
+% 从当前章节目录定位代码文件，扩展名去掉开头的点即为 minted 语言。
+\cs_new_protected:Npn \BookInputCode #1#2
   {
-    \file_parse_full_name:nNNN {#1} \l_tmpa_str \l_tmpb_str \l__book_code_ext_str
-    \exp_args:Ne \BookCodePrintTitle { \l_tmpb_str \l__book_code_ext_str }
+    \file_parse_full_name:nNNN {#2} \l_tmpa_str \l_tmpb_str \l__book_code_ext_str
+    \use:e
+      {
+        \exp_not:N \BookCodeCard
+          { \exp_not:n {#1} }
+          { \str_tail:N \l__book_code_ext_str }
+          { \CurrentFilePath /code/ \tl_to_str:n {#2} }
+      }
   }
 \ExplSyntaxOff
 
-\newcommand{\BookInputCode}[3]{%
+\newcommand{\BookCodeCard}[3]{%
   \par
   \begin{tcolorbox}[
     enhanced,
@@ -56,7 +63,7 @@
       % 图标占 4mm，多行标题续行对齐。
       \hangindent=4mm\hangafter=1
       \noindent\makebox[4mm][l]{\BookCodeIcon{#2}}%
-      \IfNoValueTF{#1}{\BookCodePrintFilename{#3}}{\BookCodePrintTitle{#1}}\par
+      \BookCodePrintTitle{#1}\par
     },
     colback=white,
     colbacktitle=BookInputCodeTitle,

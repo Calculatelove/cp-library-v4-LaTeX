@@ -58,7 +58,8 @@
 ## 行内代码与代码块
 
 - 行内代码用 `\texttt{…}`（按上文转义，如 `\texttt{std::stable\_sort()}`）；含连续空格或较多特殊字符时可用 `\verb`。
-- 有对应文件：`\InputCode{cpp}{contents/0x10 基础/code/0x11 日期公式.cpp}`，显示名与文件名不同时写 `\InputCode[显示名]{cpp}{路径}`；正文不重复写文件名，也不加引出冒号。
+- 有对应文件时写 `\InputCode{0x11 日期公式.cpp}`，只填真实文件名（含编号和扩展名）。从当前章节所在目录的 `code/` 下读取文件，扩展名去掉开头的点作为 minted 语言。
+- 默认显示文件名，另需显示名时写 `\InputCode[显示名]{文件名}`。正文不重复写文件名，也不加引出冒号。
 - 无对应文件：`\begin{minted}{cpp}`……`\end{minted}`，原样保留缩进与 Makefile 制表符。
 - 语言标识用 `cpp`、`bash`、`make`、`python`；不开启 `mathescape`、`texcomments`、`escapeinside`。
 - 引用文件前核对版本一致；已有内嵌代码不自动改为文件引用。

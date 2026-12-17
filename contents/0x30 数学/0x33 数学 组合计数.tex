@@ -179,7 +179,7 @@ for (int i = 0; i <= n; i ++) {
 
 于是先正着递推一遍得到 $\mathrm{fact}_{0, \dots, n}$，然后通过一次求逆元得到 $\mathrm{facv}_n$，最后再反着递推一遍得到 $\mathrm{facv}_{n, \dots, 0}$。
 
-\InputCode{cpp}{contents/0x30 数学/code/0x33 组合数（预处理阶乘与阶乘逆元）.cpp}
+\InputCode{0x33 组合数（预处理阶乘与阶乘逆元）.cpp}
 
 \subsubsection{求法 3：暴力统计}
 
@@ -668,7 +668,7 @@ F(x) = \ln G(x)
 \]
 使用多项式 ln，时间复杂度 $\mathcal{O}(n \log n)$。
 
-\InputCode{cpp}{contents/0x30 数学/code/0x33 有标号无向连通图计数.cpp}
+\InputCode{0x33 有标号无向连通图计数.cpp}
 
 \subsubsection{有标号无向欧拉图计数}
 
@@ -680,7 +680,7 @@ F(x) = \ln G(x)
 
 剩余部分同“有标号无向连通图计数”，时间复杂度 $\mathcal{O}(n \log n)$。
 
-\InputCode{cpp}{contents/0x30 数学/code/0x33 有标号无向欧拉图计数.cpp}
+\InputCode{0x33 有标号无向欧拉图计数.cpp}
 
 \subsubsection{有标号无向二分图计数}
 
@@ -714,7 +714,7 @@ F(x) = \sqrt{G(x)}
 \]
 使用多项式开方，时间复杂度 $\mathcal{O}(n \log n)$。
 
-\InputCode{cpp}{contents/0x30 数学/code/0x33 有标号无向二分图计数.cpp}
+\InputCode{0x33 有标号无向二分图计数.cpp}
 
 \subsubsection{有标号 DAG 计数}
 
@@ -739,7 +739,7 @@ F = \frac{1}{1 - G}
 \]
 使用多项式求逆，时间复杂度 $\mathcal{O}(n \log n)$。
 
-\InputCode{cpp}{contents/0x30 数学/code/0x33 有标号 DAG 计数.cpp}
+\InputCode{0x33 有标号 DAG 计数.cpp}
 
 \subsubsection{有标号弱连通 DAG 计数}
 
@@ -751,7 +751,7 @@ H(x) = \ln F(x)
 \]
 使用多项式 ln，时间复杂度 $\mathcal{O}(n \log n)$。
 
-\InputCode{cpp}{contents/0x30 数学/code/0x33 有标号弱连通 DAG 计数.cpp}
+\InputCode{0x33 有标号弱连通 DAG 计数.cpp}
 
 \subsubsection{有标号强连通图计数}
 
@@ -796,7 +796,7 @@ F = A + F \times B \\
 F = \frac{A}{1 - B}
 \end{gathered}
 \]
-\InputCode{cpp}{contents/0x30 数学/code/0x33 有标号强连通图计数.cpp}
+\InputCode{0x33 有标号强连通图计数.cpp}
 
 \subsection{Misc}
 

@@ -14,7 +14,7 @@ f(x) = \sum\limits_{i = 1}^{n + 1} y_i \prod\limits_{j \neq i} \frac{x - x_j}{x_
 
 朴素实现的时间复杂度为 $\mathcal{O}(n^2)$，可以使用多项式优化到 $\mathcal{O}(n \log^2 n)$（详见多项式快速插值）。
 
-\InputCode{cpp}{contents/0x30 数学/code/0x31 拉格朗日插值.cpp}
+\InputCode{0x31 拉格朗日插值.cpp}
 
 \Highlight{拉格朗日插值求系数}：相当于是直接将整个多项式求出来。运用了\textbf{暴力除以一次式}的技巧。
 
@@ -33,7 +33,7 @@ f(x) = \sum\limits_{i = 1}^{n + 1} y_i \prod\limits_{j \neq i} \frac{x - x_j}{x_
     \item 求出了 $a_i$ 与 $h_i(x)$ 之后，计算 $f(x) = \sum_{i = 1}^{n + 1}a_ih_i(x)$。时间复杂度 $\mathcal{O}(n^2)$。
 \end{itemize}
 
-\InputCode{cpp}{contents/0x30 数学/code/0x31 拉格朗日插值求系数.cpp}
+\InputCode{0x31 拉格朗日插值求系数.cpp}
 
 \Highlight{\textbf{连续点值}的拉格朗日插值}：给出 $n + 1$ 个连续点值 $f(1), f(2), \dots, f(n + 1)$，代入拉格朗日插值公式，得
 \[
@@ -60,7 +60,7 @@ f(x) = \sum\limits_{i = 1}^{n + 1}y_i \frac{\mathrm{pre}_{i - 1} \times \mathrm{
 或者可以考虑将坐标系向左平移 $h - 1$。
 \end{quoteblock}
 
-\InputCode{cpp}{contents/0x30 数学/code/0x31 连续点值的拉格朗日插值.cpp}
+\InputCode{0x31 连续点值的拉格朗日插值.cpp}
 
 \subsection{FFT}
 
@@ -139,7 +139,7 @@ g_k = \sum\limits_{i = 0}^{n - 1}a_i \left( \omega_n^k \right)^i \iff a_k = \fra
 
 \Highlight{循环卷积}：对长度为 $L$ 的两个序列进行 DFT，将点值对应位置相乘，再 IDFT 回去。实际上是做长度为 $L$ 的循环卷积，即 $a_ib_j$ 贡献给了 $c_{(i + j) \bmod L}$。当补充界 $L \geq n + m + 1$ 时，即为正常卷积。只需要部分项时，可以据此缩小补充界（见半在线卷积的卡常技巧）。
 
-\InputCode{cpp}{contents/0x30 数学/code/0x31 FFT.cpp}
+\InputCode{0x31 FFT.cpp}
 
 \subsection{NTT}
 
@@ -176,7 +176,7 @@ g_k = \sum\limits_{i = 0}^{n - 1}a_i \left( \omega_n^k \right)^i \iff a_k = \fra
     \item \texttt{4179340454199820289}（\textbf{$4 \times 10^{18}$ 级别，以时间换精度}）：原根为 $3$。
 \end{itemize}
 
-\InputCode{cpp}{contents/0x30 数学/code/0x31 NTT.cpp}
+\InputCode{0x31 NTT.cpp}
 
 \subsection{MTT}
 
@@ -199,7 +199,7 @@ g_k = \sum\limits_{i = 0}^{n - 1}a_i \left( \omega_n^k \right)^i \iff a_k = \fra
 
 该做法的优点是，可以通过 CRT 精确得到未经取模的卷积结果，对值域的范围要求比较友好。
 
-\InputCode{cpp}{contents/0x30 数学/code/0x31 MTT（三模 NTT）.cpp}
+\InputCode{0x31 MTT（三模 NTT）.cpp}
 
 \subsubsection{拆系数 FFT}
 
@@ -207,7 +207,7 @@ g_k = \sum\limits_{i = 0}^{n - 1}a_i \left( \omega_n^k \right)^i \iff a_k = \fra
 
 该做法的优点是，只需要进行 $4$ 次 DFT，效率较高，代码也相对好写。缺点是 $n$ 较大时，可能会掉精度。
 
-\InputCode{cpp}{contents/0x30 数学/code/0x31 MTT（拆系数 FFT）.cpp}
+\InputCode{0x31 MTT（拆系数 FFT）.cpp}
 
 \subsection{Trick：翻转卷积}
 
@@ -655,7 +655,7 @@ g_1(x) = \prod\limits_{x_i \in X_1}(x - x_i), \quad g_2(x) = \prod\limits_{x_i \
 另一种理解角度：$f(x) \equiv f(x_i) \pmod{x - x_i}$。证明只需将 $x^n = \left((x - x_i) + x_i\right)^n$ 二项式定理展开即可。
 \end{quoteblock}
 
-\InputCode{cpp}{contents/0x30 数学/code/0x31 多项式多点求值（多项式取模）.cpp}
+\InputCode{0x31 多项式多点求值（多项式取模）.cpp}
 
 \Highlight{多项式多点求值（转置原理）}：
 
@@ -772,7 +772,7 @@ reference：\texttt{\textcolor{black}{j}\textcolor{red}{iangly}} 算法模板。
     \item 涉及“当前多项式的变换或求值”的功能均作为 \texttt{poly} 的内置函数；其余功能作为 \texttt{poly} 的外置函数。
 \end{itemize}
 
-\InputCode{cpp}{contents/0x30 数学/code/0x31 多项式全家桶.cpp}
+\InputCode{0x31 多项式全家桶.cpp}
 
 \subsection{Bostan-Mori}
 
@@ -810,7 +810,7 @@ P(x)Q(-x) = C_{\mathrm{even}}(x^2) + xC_{\mathrm{odd}}(x^2)
 
 时间复杂度 $\mathcal{O}(m \log m \log n)$，其中 $m$ 表示分子分母的长度。
 
-\InputCode{cpp}{contents/0x30 数学/code/0x31 分式远处系数.cpp}
+\InputCode{0x31 分式远处系数.cpp}
 
 \subsubsection{分式远处区间系数}
 
@@ -838,7 +838,7 @@ a_n = \left(x^n \bmod \Gamma(x) \right) \cdot A(x)
 
 从生成函数的角度考虑，相当于是将 $x^i$ 替换成 $\sum_{j = 1}^kc_jx^{i - j}$，等价于减去 $x^{i - k}\left( x^k - \sum_{j = 1}^kc_jx^{k - j} \right)$。\textbf{整个过程等价于 $x^n$ 对 $x^{k} - \sum_{j = 1}^k c_jx^{k - j}$ 取模}。
 
-\InputCode{cpp}{contents/0x30 数学/code/0x31 常系数齐次线性递推（Fiduccia）.cpp}
+\InputCode{0x31 常系数齐次线性递推（Fiduccia）.cpp}
 
 \subsubsection{递推式转分式}
 
@@ -855,7 +855,7 @@ P(x) = \left(\left(\sum_{i = 0}^{k - 1} a_ix^i \right) \times Q(x)\right) \bmod{
 
 时间复杂度 $\mathcal{O}(k \log k \log n)$，但单次询问常数相较于 Fiduccia 算法更小。
 
-\InputCode{cpp}{contents/0x30 数学/code/0x31 常系数齐次线性递推（递推式转分式）.cpp}
+\InputCode{0x31 常系数齐次线性递推（递推式转分式）.cpp}
 
 \subsection{整式递推}
 
@@ -893,7 +893,7 @@ n! = \left( \prod_{i = 0}^{v - 1}g(iv) \right) \cdot \left( \prod_{i = v^2 + 1}^
 
 而我们只需要 $\mathcal{O}(\sqrt{n})$ 个点值，故时间复杂度 $\mathcal{O}(\sqrt{n} \log n)$。
 
-\InputCode{cpp}{contents/0x30 数学/code/0x31 快速阶乘算法.cpp}
+\InputCode{0x31 快速阶乘算法.cpp}
 
 \subsection{多项式复合}
 
@@ -910,7 +910,7 @@ n! = \left( \prod_{i = 0}^{v - 1}g(iv) \right) \cdot \left( \prod_{i = v^2 + 1}^
 [x^{n - 1}]A(x)B(x)^i \quad (0 \leq i < n)
 \]
 
-\InputCode{cpp}{contents/0x30 数学/code/0x31 Power Projection.cpp}
+\InputCode{0x31 Power Projection.cpp}
 
 \subsection{多项式复合逆}
 
