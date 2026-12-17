@@ -1,6 +1,4 @@
-% 两版共用的扉页：书名、英文书名、作者、配图，以及底部的仓库地址与 Last commit。
-% 由各版布局在 shared/fonts.tex、shared/colors.tex 之后 \input，并定义 \BookTitlePageTop（书名基线距纸张顶边的距离）。
-% 绝对定位依赖 TikZ 的 remember picture，至少编译两轮（run.sh 已保证）。
+% 两版共用扉页；各版布局需定义 \BookTitlePageTop。依赖 TikZ remember picture，至少编译两轮。
 
 \newfontfamily\BookTitlePageMediumLatin{PingFang SC Medium}
 \newCJKfontfamily\BookTitlePageMediumCJK{PingFang SC Medium}
@@ -9,7 +7,7 @@
 \newfontfamily\BookTitlePagePlainLatin{PingFang SC}
 
 \makeatletter
-% 元信息：英文书名与配图路径；不写或为空时省略对应内容。
+% 白色扉页配图宜预先合成纯白底 RGB PNG，避免部分阅读器缩放透明图时边缘渗黑。
 \newcommand*{\EnglishTitle}[1]{\gdef\BookTitlePage@EnglishTitle{#1}}
 \newcommand*{\TitlePageImage}[1]{\gdef\BookTitlePage@Image{#1}}
 \let\BookTitlePage@EnglishTitle\@empty
@@ -33,12 +31,11 @@
 \bool_new:N \l__book_tp_dirty_bool
 \ior_new:N \g__book_tp_ior
 
-% 仓库地址按原样读取（~ _ % 等不需转义），不带末尾 /；为空时无地址行，哈希也不加链接。
+% 原样读取仓库地址（不带末尾 /），免转义 _ % ~。
 \NewDocumentCommand \RepositoryURL { v }
   { \str_gset:Nn \g__book_tp_repo_str {#1} }
 
-% 读取 scripts/commit-info.sh 输出的四行提交信息（日期、短哈希、提交说明、clean/dirty）。
-% 按原样逐行读取，不经 TeX 转义；文件不存在或缺少日期、哈希时不显示提交信息。
+% 原样逐行读取 scripts/commit-info.sh 的四行输出（日期、短哈希、说明、clean/dirty）。
 \cs_new_protected:Npn \__book_tp_getline:N #1
   {
     \ior_if_eof:NTF \g__book_tp_ior
@@ -75,15 +72,12 @@
       {#1}
   }
 
-% 底部信息区：仓库地址行（GitHub 标志 + 去 https:// 的地址）与眉题式三行提交信息。
-% 间距（用户确认）：行高 11 pt，地址行到眉题留白 5.5 pt（基线距 1.5 倍行高）；
-% dirty 细框高出数字约 1 pt、低于基线约 2 pt，日期行上下各补足对应间距。
-% 仅短哈希本身链接到 <仓库地址>/commit/<短哈希>（用户确认，不另输出完整哈希）。
+% 间距：行高 11pt，地址行到眉题留白 5.5pt；dirty 细框高出 1pt、低出 2pt，上下各补对应间距。
 \NewDocumentCommand \BookTitlePageStampText { }
   {
     \str_if_empty:NF \g__book_tp_repo_str
       {
-        % GitHub 标志（U+F408）字形宽 1 em、步进 0.6 em，放进 1 em 盒子再空 0.45 em；整行居中不悬挂。
+        % GitHub 标志（U+F408）字形宽 1em、步进 0.6em，放进 1em 盒再空 0.45em。
         \str_set_eq:NN \l__book_tp_repo_text_str \g__book_tp_repo_str
         \str_if_eq:eeT { \str_range:Nnn \l__book_tp_repo_text_str { 1 } { 8 } } { https:// }
           { \str_set:Ne \l__book_tp_repo_text_str { \str_range:Nnn \l__book_tp_repo_text_str { 9 } { -1 } } }
@@ -120,11 +114,9 @@
   }
 \ExplSyntaxOff
 
-% 未提交修改标签在 tikzpicture 之外预先排入盒子，避免嵌套 TikZ。
+% 预先排入盒子，避免嵌套 tikzpicture。
 \newsavebox{\BookTitlePageDirtyBox}
 
-% 扉页构图：标题区与配图从纸张顶边向下 \BookTitlePageTop 起排，内部间距与配图尺寸两版统一；
-% 底部信息区底边固定距纸张底边 17 mm，向上增长，不进入下边距。双栏正文不影响绝对定位的扉页。
 \makeatletter
 \renewcommand{\maketitle}{%
   \clearpage

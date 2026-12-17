@@ -1,9 +1,4 @@
-% 两版共用的代码块样式：Pygments 词法配色、minted 默认设置。
-% 由各版布局在 shared/fonts.tex、shared/colors.tex 之后 \input。
-% 某版需要不同的代码字号时，在 \input 之后用 \setminted{fontsize=…} 覆盖。
-
-% 基于 bw 样式的 Pygments 分词接口替换 token 外观（minted 3.x / Pygments 2.x）。
-% 未列出的 token 不增加颜色、粗体、斜体、下划线或错误边框。
+% 拦截 bw 样式的 Pygments 分词接口（minted 3.x / Pygments 2.x），未列出的 token 保持深灰正体。
 \makeatletter
 \newcommand{\BookCodeBlueText}[1]{\textcolor{BookCodeBlue}{#1}}
 \newcommand{\BookCodeGreenText}[1]{\textcolor{BookCodeGreen}{#1}}
@@ -12,7 +7,7 @@
 \let\BookToken@m\BookToken@k
 \let\BookToken@no\BookToken@k
 \let\BookToken@ow\BookToken@k
-% 内建名称：C++ 的 true、false、NULL，Bash、Python 的内建命令与函数。
+% 内建名称（C++ true/false/NULL、Bash/Python 内建命令）
 \let\BookToken@nb\BookToken@k
 \let\BookToken@cp\BookToken@k
 \def\BookToken@s{\let\PYG@tc\BookCodeGreenText}
@@ -54,7 +49,7 @@
 \AddToHook{cmd/minted@defstyle/after}{%
   \def\PYG@tok#1{\ifcsname BookToken@#1\endcsname
     \csname BookToken@#1\endcsname\fi}%
-  % 同 Pygments 的 \PYG，只加入上面两项处理。
+  % 覆写 \PYG 加入上述两项修正。
   \def\PYG#1#2{\PYG@reset\PYG@toks#1+\relax+\BookCode@Suffix{#1}{#2}%
     \ifstrequal{#1}{l+m}{\BookCode@Number{#2}}{\PYG@do{#2}}}%
 }
@@ -65,5 +60,4 @@
   formatcom=\color{BookCodeText}\mdseries\upshape,
   breaklines=true,tabsize=4
 }
-% 补充常用的 C++ 标准库与整数别名类型名，按关键字/类型着色。
 \setminted[cpp]{extrakeywordstype={vector,string,pair,i64,i128,u64,u32,__int128_t,__uint128_t}}

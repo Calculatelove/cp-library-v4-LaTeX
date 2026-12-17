@@ -1,6 +1,6 @@
-% 竖版布局：A4 纵向单栏。
+% 竖版布局（A4 纵向单栏）
 
-% 页面（上下 15 mm 包含页眉、页脚及其间距）
+% 页面
 \geometry{
   a4paper,portrait,left=20mm,right=20mm,top=15mm,bottom=15mm,
   includeheadfoot,headheight=12pt,headsep=5mm,footskip=8mm
@@ -29,7 +29,7 @@
 \setlength{\emergencystretch}{1em}
 \BookSetBoxSpacing{9.5pt}{0pt}
 
-% 标题（四、五级与正文同字号、独立成行）
+% 标题
 \titleformat{\section}{\sffamily\bfseries\fontsize{22}{28}\selectfont}{}{0pt}{}[\thispagestyle{plain}]
 \titleformat{\subsection}{\sffamily\bfseries\fontsize{14}{19}\selectfont}{}{0pt}{}
 \titleformat{\subsubsection}{\sffamily\bfseries\fontsize{11.5}{16}\selectfont}{}{0pt}{}
@@ -57,7 +57,7 @@
 }
 \makeatother
 
-% 页眉页脚（正文页显示当前一级标题，页码居中；章首页无页眉）
+% 页眉页脚
 \pagestyle{fancy}
 \fancyhf{}
 \fancyhead[L]{\sffamily\fontsize{8}{10}\selectfont\color{BookMuted}\leftmark}

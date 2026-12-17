@@ -1,4 +1,5 @@
 <!doctype html>
+<!-- 本地预览：./run.sh all && cp site/index.html build/，直接用浏览器打开 build/index.html -->
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
@@ -68,7 +69,7 @@
   }
   .repo:hover, .file:hover { color: var(--accent); }
 
-  /* 分段控件：两段等宽，选中块滑到当前版本。 */
+  /* 分段控件 */
   .seg {
     position: relative; display: grid; grid-template-columns: repeat(2, 1fr);
     padding: 2px; border-radius: 9px; background: var(--seg-track);
@@ -132,8 +133,7 @@
   </div>
 </main>
 <script>
-  // 两版各用一个 iframe 内嵌浏览器自带的阅读器：首次选中时加载，之后只切换显示，
-  // 不重新加载，各版停留的位置随之保留。地址的 hash 记录当前版本，便于分享。
+  // 两版各用一个 iframe，首次选中时加载，之后只切换可见性以保留阅读位置。
   if (!document.documentElement.classList.contains("no-embed")) {
     const seg = document.querySelector(".seg");
     const tabs = [...seg.querySelectorAll("a")];

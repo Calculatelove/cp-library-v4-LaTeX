@@ -1,19 +1,14 @@
-% 两版共用的标题编号、目录条目与书签设置，由各版布局在载入字体之后 \input。
-% 目录标题、前后分页及重设 \BookTOCPreviousLevel=0 由各版布局的 \tableofcontents 负责。
+% 须在 shared/fonts.tex 之后载入（按正文字体测算缩进）；\BookTOCPreviousLevel 由各版 \tableofcontents 重置。
 
-% 保留原文的 0xPQ 编号：只关闭章节标题的自动编号。
+% 关闭自动编号，保留手写 0xPQ 编号。
 \setcounter{secnumdepth}{-1}
-% 目录展开到三级；PDF 书签包含全部标题层级，初始只显示一级。
-% bookmarksopenlevel 是“从此级起闭合”的层级：取值 1 使一级条目本身闭合，二至五级随之隐藏。
+% bookmarksopenlevel=1 表示从一级起闭合（初始仅展开到一级，二至五级收起）。
 \setcounter{tocdepth}{3}
 \hypersetup{bookmarksdepth=5,bookmarksopen=true,bookmarksopenlevel=1}
 \renewcommand{\contentsname}{目录}
-% 一级沿用苹方 Semibold；二三级沿用正文宋体与 Latin Modern Roman。
 \newlength{\BookTOCUnit}
 \settowidth{\BookTOCUnit}{\normalfont\fontsize{10}{15}\selectfont 中}
-% 每条目录装入完整段落盒：续行保持本级缩进，页码固定在末行右端。
-% 条目间使用可丢弃的竖直间距，页首不残留标题前留白。
-% 根据前后层级禁止父标题与首个子条目之间分页，不捆绑整个章节。
+% 每条装入 \vbox 使续行保持缩进；可丢弃 \vskip 避免页首留白；禁止父条目与首个子条目分页。
 \makeatletter
 \newcount\BookTOCPreviousLevel
 \BookTOCPreviousLevel=0
@@ -39,7 +34,7 @@
     \interlinepenalty=10000
     \noindent\strut#3\nobreak
     \ifnum#1=1 \hfill
-    % 9pt 是实际点中心间距；两端各留 3pt，空间不足一格时不绘点。
+    % 9pt 点中心距，两端各留 3pt。
     \else{\normalfont\fontsize{10}{15}\selectfont\color{BookTOCDots}%
       \kern3pt\leaders\hbox to9pt{\hss.\hss}\hfill\kern3pt}\fi
     \nobreak\hb@xt@20pt{\hfil\normalfont

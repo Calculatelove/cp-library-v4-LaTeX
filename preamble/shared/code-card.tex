@@ -1,4 +1,3 @@
-% 代码卡片：浅灰标题栏、细灰边框、小圆角；代码设置仍由 \setminted 控制。
 \definecolor{BookInputCodeTitle}{HTML}{F5F5F7}
 \definecolor{BookInputCodeFrame}{HTML}{D1D1D6}
 \definecolor{BookInputCodeText}{HTML}{1D1D1F}
@@ -6,8 +5,8 @@
 \newfontfamily\BookCodeTitleLatin{PingFang SC Medium}
 \newCJKfontfamily\BookCodeTitleCJK{PingFang SC Medium}
 
-% 字符串辅助：语言图标映射、逐字可断行标题输出（同时避免 _ 等触发 TeX 特殊语义）与路径取文件名。
-% 图标码位取自 Nerd Fonts glyphnames.json；其余语言使用 fa-file_code。
+% 语言图标码位取自 Nerd Fonts glyphnames.json，未匹配用 fa-file_code；
+% 逐字符输出标题以允许断行，同时避免 _ 等触发 TeX 语义。
 \ExplSyntaxOn
 \str_new:N \l__book_code_ext_str
 \cs_new_protected:Npn \BookCodeIcon #1
@@ -54,7 +53,7 @@
     title={%
       \xeCJKsetup{CJKecglue={}}%
       \raggedright
-      % 图标独占 4 mm；多行文件名的续行与首行对齐。
+      % 图标占 4mm，多行标题续行对齐。
       \hangindent=4mm\hangafter=1
       \noindent\makebox[4mm][l]{\BookCodeIcon{#2}}%
       \IfNoValueTF{#1}{\BookCodePrintFilename{#3}}{\BookCodePrintTitle{#1}}\par
@@ -75,8 +74,7 @@
     book-box-spacing
   ]
   \xeCJKsetup{CJKecglue={}}%
-  % 行号向卡片左边框外悬挂；零宽度编号盒不挤占代码区，也不影响折行。
-  % numbersep 从代码左缘量起：左内距 2.5 mm + 边框 0.4 pt + 框外 1 mm。
+  % 卡片左边框外悬挂行号；numbersep = 左内距 2.5mm + 边框 0.4pt + 框外 1mm。
   \renewcommand{\theFancyVerbLine}{{%
     \ttfamily\mdseries\upshape\fontsize{4}{10.5}\selectfont
     \color[HTML]{808080}\arabic{FancyVerbLine}}}%

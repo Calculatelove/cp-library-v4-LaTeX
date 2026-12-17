@@ -1,5 +1,5 @@
-# 把 site/index.html 与最新 Release 的两版 PDF 一起部署到 GitHub Pages。
-# PDF 只来自 Release，不进 Git；操作说明见 scripts/README.md。
+# 把 site/index.html 与最新正式 Release 的两版 PDF（main-portrait.pdf、main-landscape.pdf）部署到 GitHub Pages。
+# PDF 只来自 Release，不进 Git；替换已有 Release 附件时不会自动触发，需在 Actions 页手动运行。
 name: Pages
 
 on:

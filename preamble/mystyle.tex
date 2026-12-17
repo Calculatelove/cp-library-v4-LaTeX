@@ -1,4 +1,4 @@
-% 行内纯黄高亮（无额外内边距，不可拆行）。
+% 行内高亮（无内边距，不可拆行）
 \newcommand{\Highlight}[1]{%
   \begingroup
   \setlength{\fboxsep}{0pt}%
@@ -6,10 +6,10 @@
   \endgroup
 }
 
-% 代码卡片（实现见 shared/code-card.tex）。
+% 代码卡片（实现见 shared/code-card.tex）
 \NewDocumentCommand{\InputCode}{o m m}{\BookInputCode{#1}{#2}{#3}}
 
-% 可跨页引用块：浅灰背景、左侧深灰竖线。
+% 可跨页引用块
 \definecolor{QuoteBlockBackground}{HTML}{F7F7F7}
 \definecolor{QuoteBlockRule}{HTML}{777777}
 \newtcolorbox{quoteblock}{
@@ -25,7 +25,7 @@
   book-box-spacing
 }
 
-% 水平分隔线：下方加 0.4 倍行距，补足下一行汉字的字面高度（用户确认）。
+% 分隔线：下方加 0.4 倍行距，补足下一行汉字字面高度。
 \definecolor{SeparatorRule}{HTML}{A0A0A0}
 \NewDocumentCommand{\Separator}{}{%
   \par

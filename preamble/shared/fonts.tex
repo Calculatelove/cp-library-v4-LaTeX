@@ -1,8 +1,4 @@
-% 两版共用的字体：正文与导航、单色符号、数学、等宽与代码。
-% 由各版布局在 \geometry 之后 \input；字号、行距等参数由各版布局设置。
-% 本机字体须可供 XeLaTeX 访问，不静默替换。
-
-% 正文与导航字体：使用与已确认样张一致的 Latin Modern Roman 10 pt 静态字形。
+% 正文与导航字体（Latin Modern Roman 10pt 静态字形）
 \setmainfont{lmroman10}[
   Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,
   ItalicFont=*-italic,BoldItalicFont=*-bolditalic
@@ -11,9 +7,8 @@
 \setCJKmainfont{Songti SC}[BoldFont={Songti SC Bold},ItalicFont={Songti SC}]
 \setCJKsansfont{PingFang SC}[BoldFont={PingFang SC Semibold}]
 
-% 宋体正文的双引号改用当前西文正文字形（用户确认），输入仍为 Unicode “”。
-% 跟随 NFSS 字体族选择：粗体/斜体保留规则，苹方与 Maple 恢复原分类。
-% 只作局部 XeTeXcharclass 赋值，嵌套字体分组结束时自然恢复外层分类。
+% 宋体双引号偏小，正文罗马族中改按西文半角标点处理（输入仍为 Unicode “”）。
+% 仅作局部 XeTeXcharclass 赋值，嵌套字体分组结束时自动恢复。
 \makeatletter
 \chardef\BookQuoteFullLeft=\XeTeXcharclass"201C
 \chardef\BookQuoteFullRight=\XeTeXcharclass"201D
@@ -30,8 +25,7 @@
 \AddToHook{selectfont}[book/quotes]{\BookSelectQuoteClass}
 \makeatother
 
-% 单色符号（⭐、🚩）使用项目内的静态字体；标题中也保持常规直立字重。
-% Noto Emoji 空格宽达 1.27em，仅在符号分组内固定中西文间距，避免中文后的符号被推远。
+% 单色符号（⭐、🚩）：Noto Emoji 空格宽 1.27em，仅在符号分组内固定中西文间距。
 \newfontfamily\BookSymbolFont{NotoEmoji-Regular.ttf}[
   Path=preamble/fonts/,
   BoldFont=NotoEmoji-Regular.ttf,
@@ -49,26 +43,24 @@
   \def🚩{\string🚩}%
 }
 
-% 数学字体：Latin Modern Math，直立字母与算子用数学字体，\text 仍用正文字体。
-% 数学字体没有独立粗体文件，bold 版本（供 \boldsymbol 使用）采用轻度合成加粗。
+% 数学字体：无独立粗体，bold 版本轻度合成加粗；算子与 \mathrm 用数学字体，\text 用正文字体。
 \setmathfont{Latin Modern Math}
 \setmathfont{Latin Modern Math}[version=bold,FakeBold=1.2]
 \setoperatorfont{\symup}
-% 空集改用同风格的圆形替代字形（用户确认）；独立符号族避免影响其他字形。
+% 空集改用 NewCMMath 圆形字形；独立符号族避免影响其他字形。
 \newfontfamily\BookEmptysetFont{NewCMMath-Regular.otf}[
   NFSSFamily=BookEmptyset,Script=Math,
   BoldFont=NewCMMath-Regular.otf,BoldFeatures={FakeBold=1.2}
 ]
 \DeclareSymbolFont{BookEmptyset}{TU}{BookEmptyset}{m}{n}
 \SetSymbolFont{BookEmptyset}{bold}{TU}{BookEmptyset}{b}{n}
-% 在 unicode-math 完成文档起始初始化后生效；\mathrm 加外层分组兼容 ^\mathrm{mid} 写法。
+% 在 unicode-math 初始化后生效；\mathrm 加外层分组兼容 ^\mathrm{mid}。
 \AddToHook{begindocument/end}{%
   \renewcommand{\mathrm}[1]{{\symup{#1}}}%
   \Umathchardef\varnothing=0 \symBookEmptyset "2205\relax
 }
 
-% 等宽字体（行内代码、代码块与代码卡片图标）：Maple Mono NF CN。
-% 关闭各类连字及 calt/TeX 替换；cv01 去除符号间隙，cv32--cv37 将手写斜体改为常规斜体。
+% 等宽与代码字体：关闭连字与 calt/TeX 替换；cv01 去符号间隙，cv32--cv37 改为常规斜体。
 \setmonofont{Maple Mono NF CN}[
   Ligatures={NoCommon,NoContextual,NoDiscretionary,NoHistoric},
   RawFeature={-calt;-tlig;+cv01;+cv32;+cv33;+cv34;+cv35;+cv36;+cv37}
