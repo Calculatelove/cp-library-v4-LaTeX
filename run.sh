@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# 从项目根目录构建整书 PDF；用法：./run.sh [portrait|landscape|all]，默认 portrait。
+# 从项目根目录构建整书 PDF；用法：./run.sh [portrait|landscape]，默认构建两版。
 set -euo pipefail
 SECONDS=0
 
@@ -21,16 +21,23 @@ check_entries() {
     fi
 }
 
-case "${1:-portrait}" in
-    portrait|landscape) targets=("${1:-portrait}") ;;
-    all)
+usage() {
+    printf '用法：./run.sh [portrait|landscape]\n' >&2
+    exit 1
+}
+
+case "$#" in
+    0)
         check_entries
         targets=(portrait landscape)
         ;;
-    *)
-        printf '用法：./run.sh [portrait|landscape|all]\n' >&2
-        exit 1
+    1)
+        case "$1" in
+            portrait|landscape) targets=("$1") ;;
+            *) usage ;;
+        esac
         ;;
+    *) usage ;;
 esac
 
 commit_info="$(bash scripts/commit-info.sh)"

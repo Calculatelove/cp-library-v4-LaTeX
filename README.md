@@ -49,9 +49,9 @@ C.L. 的算法竞赛第四版笔记 LaTeX 版本。旨在分享本人整理的�
 请确保终端中能运行 `xelatex`、`latexminted`、`python3`，然后在项目根目录运行：
 
 ```sh
-./run.sh             # 构建竖版（默认）
-./run.sh landscape   # 构建横版
-./run.sh all         # 依次构建竖版和横版
+./run.sh             # 依次构建竖版和横版（默认）
+./run.sh portrait    # 仅构建竖版
+./run.sh landscape   # 仅构建横版
 ```
 
 生成的 PDF 位于 `build/` 顶层，文件名为 `main-portrait.pdf`、`main-landscape.pdf`。

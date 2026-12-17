@@ -37,6 +37,6 @@
 
 ## 构建与验证
 
-- **构建入口**：从根目录运行 `./run.sh [portrait|landscape|all]`（默认 `portrait`；`all` 在编译前检查两入口除布局行外一致）。依赖 XeLaTeX 与 `latexminted`，由 macOS 自带 bash 3.2 执行，**不开启不受限 `-shell-escape`**；不用根目录单轮 `xelatex` 替代脚本。终端为 C 区域设置时加 `LC_ALL=zh_CN.UTF-8`。
+- **构建入口**：从根目录运行 `./run.sh [portrait|landscape]`（无参数默认依次构建两版，并在编译前检查两入口除布局行外一致；指定 `portrait` 或 `landscape` 时单独构建对应版本）。依赖 XeLaTeX 与 `latexminted`，由 macOS 自带 bash 3.2 执行，**不开启不受限 `-shell-escape`**；不用根目录单轮 `xelatex` 替代脚本。终端为 C 区域设置时加 `LC_ALL=zh_CN.UTF-8`。
 - **按影响验证**：排版改动根据实际影响选择对应版本构建整书（修改共用文件本身不强制两版同时构建）；需要局部反复预览时可在 `build/` 下构造临时样张，用完不长期保留。升级 `minted`、Pygments 或 TeX Live 时，先删除 `build/` 下输出目录中的 `_minted*` 缓存再重建。
 - **验收与汇报**：编译通过不等于验收通过，需查看末轮警告汇总并目视检查受影响 PDF 页面（标题、颜色作用范围、缺字、重叠、溢出、代码内容及跨页/跨栏）。汇报时明确区分已完成、未实现和未验证的部分。
