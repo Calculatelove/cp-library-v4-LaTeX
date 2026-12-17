@@ -1,4 +1,4 @@
-# 把 site/index.html 与最新正式 Release 的两版 PDF（main-portrait.pdf、main-landscape.pdf）部署到 GitHub Pages。
+# 把 site/ 下的页面和字体与最新正式 Release 的两版 PDF 部署到 GitHub Pages。
 # PDF 只来自 Release，不进 Git；替换已有 Release 附件时不会自动触发，需在 Actions 页手动运行。
 name: Pages
 
@@ -41,7 +41,7 @@ jobs:
           tag="$(gh release view --repo "$GITHUB_REPOSITORY" --json tagName --jq .tagName)"
           echo "最新 Release：${tag}"
           mkdir _site
-          cp site/index.html _site/
+          cp -R site/index.html site/fonts _site/
           gh release download "$tag" --repo "$GITHUB_REPOSITORY" \
             --pattern 'main-portrait.pdf' --pattern 'main-landscape.pdf' --dir _site
           # 两版缺一或与 Release 记录的 SHA-256 不符时失败，网站保留上一次部署。

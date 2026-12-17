@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- 本地预览：./run.sh && cp site/index.html build/，直接用浏览器打开 build/index.html -->
+<!-- 本地预览：./run.sh && cp -R site/index.html site/fonts build/ && python3 -m http.server 8000 --bind 127.0.0.1 --directory build -->
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
@@ -12,6 +12,12 @@
   }
 </script>
 <style>
+  @font-face {
+    font-family: "Maple Mono";
+    src: url("fonts/MapleMono-Regular.woff2") format("woff2");
+    font-display: swap;
+  }
+
   /* 导航栏跟随系统浅深色；深色时与 Chrome PDF 阅读器的工具栏同色。 */
   :root {
     color-scheme: light dark;
@@ -19,6 +25,7 @@
     --bar-line: #d2d2d7;
     --text: #1d1d1f;
     --secondary: #6e6e73;
+    --arrow: #8a8a93;
     --accent: #0066cc;
     --seg-track: rgba(118, 118, 128, 0.12);
     --seg-thumb: #ffffff;
@@ -33,6 +40,7 @@
       --bar-line: #2a2a2a;
       --text: #f5f5f7;
       --secondary: #a1a1a6;
+      --arrow: var(--secondary);
       --accent: #2997ff;
       --seg-track: rgba(118, 118, 128, 0.24);
       --seg-thumb: #636366;
@@ -56,18 +64,29 @@
     align-items: center; gap: 16px;
     padding: 0 20px; background: var(--bar-bg); border-bottom: 1px solid var(--bar-line);
   }
-  /* 窗口较窄时两侧文字在本栏内截断，不伸到分段控件下面。 */
-  .repo, .file, .repo span {
-    min-width: 0; max-width: 100%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
+  .repo, .file {
+    display: inline-flex; align-items: center; min-width: 0; max-width: 100%;
+    color: var(--secondary); text-decoration: none;
+    font: 12px "Maple Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    font-variant-ligatures: none;
+    font-feature-settings: "calt" 0, "cv01" 1;
+    transition: color 150ms;
   }
-  .repo, .file { color: var(--secondary); font-size: 13px; text-decoration: none; }
-  .repo { display: inline-flex; align-items: center; gap: 7px; justify-self: start; }
+  /* 窄窗口只截断文字，保留图标和箭头的移动空间。 */
+  .repo span, .file span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .repo { gap: 7px; justify-self: start; }
   .repo svg { flex: none; width: 16px; height: 16px; fill: currentColor; }
-  .file {
-    justify-self: end;
-    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 12px;
+  .file { gap: 4px; justify-self: end; }
+  .file svg {
+    flex: none; width: 12px; height: 12px; color: var(--arrow);
+    transition: transform 150ms cubic-bezier(0.4, 0, 0.2, 1);
   }
-  .repo:hover, .file:hover { color: var(--accent); }
+  .repo:is(:hover, :focus-visible), .file:is(:hover, :focus-visible) { color: var(--accent); }
+  .file:is(:hover, :focus-visible) svg { color: inherit; transform: translate(2px, -2px); }
+  @media (prefers-reduced-motion: reduce) {
+    .file svg { transition: none; }
+    .file:is(:hover, :focus-visible) svg { transform: none; }
+  }
 
   /* 分段控件 */
   .seg {
@@ -123,7 +142,12 @@
     <a href="main-portrait.pdf" data-edition="portrait">竖版</a>
     <a href="main-landscape.pdf" data-edition="landscape">横版</a>
   </nav>
-  <a class="file" href="main-portrait.pdf" target="_blank" rel="noopener" title="在新标签页单独打开">main-portrait.pdf</a>
+  <a class="file" href="main-portrait.pdf" target="_blank" rel="noopener" title="在新标签页单独打开">
+    <span>main-portrait.pdf</span>
+    <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+      <path d="M5 11L11 5M11 5H6.5M11 5V9.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </a>
 </header>
 <main>
   <div class="viewer"></div>
@@ -139,6 +163,7 @@
     const tabs = [...seg.querySelectorAll("a")];
     const viewer = document.querySelector(".viewer");
     const fileLink = document.querySelector(".file");
+    const fileLabel = fileLink.querySelector("span");
     const frames = {};
 
     function frameFor(tab) {
@@ -160,8 +185,9 @@
       seg.style.setProperty("--i", index);
       const frame = frameFor(tab);
       Object.values(frames).forEach((f) => f.classList.toggle("active", f === frame));
-      fileLink.href = tab.getAttribute("href");
-      fileLink.textContent = tab.getAttribute("href");
+      const filename = tab.getAttribute("href");
+      fileLink.href = filename;
+      fileLabel.textContent = filename;
       document.title = `算法竞赛小记-${tab.textContent}`; // 浏览器标签页的标题，与 PDF 自身的标题无关
       history.replaceState(null, "", `#${tab.dataset.edition}`);
     }
