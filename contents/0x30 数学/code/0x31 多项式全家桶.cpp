@@ -31,7 +31,7 @@ void idft(std::vector<int> &a) {
     }
 }
 
-// 多项式全家桶（2026-11-05）
+// 多项式全家桶（2026-12-23）
 struct poly : public std::vector<int> {
     using std::vector<int>::vector;
     explicit poly(const std::vector<int> &a) : std::vector<int>(a) {}
@@ -260,7 +260,7 @@ struct poly : public std::vector<int> {
             v[i] = 1ll * v[mod % i] * (mod - mod / i) % mod;
         }
 
-        const poly a = *this;
+        const poly &a = *this;
         int n = a.size() - 1, inv = qpow(a[0], mod - 2, mod);
         poly b(m);
         b[0] = qpow(a[0], k, mod);
