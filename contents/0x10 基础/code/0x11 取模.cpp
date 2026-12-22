@@ -6,13 +6,13 @@ inline int norm(T x) {
     return x < 0 ? x + mod : x;
 }
 
-inline void add(int &x, const int &y) {
+inline void add(int &x, int y) {
     x += y; if (x >= mod) x -= mod;
 }
-inline void dec(int &x, const int &y) {
+inline void dec(int &x, int y) {
     x -= y; if (x < 0) x += mod;
 }
-inline void mul(int &x, const int &y) {
+inline void mul(int &x, int y) {
     x = 1ll * x * y % mod;
 }
 inline void neg(int &x) {

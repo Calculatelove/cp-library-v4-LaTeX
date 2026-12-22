@@ -43,7 +43,7 @@ struct bint {
     }
 
     // 高精度乘以低精度
-    bint operator * (const int &b) const {
+    bint operator * (int b) const {
         bint c(len);
         i64 x = 0;
         for (int i = 1; i <= len; i ++) {
@@ -74,7 +74,7 @@ struct bint {
     }
 
     // 高精度除以低精度（带余除法）
-    std::pair<bint, int> divmod(const int &b) const {
+    std::pair<bint, int> divmod(int b) const {
         bint c(len);
         i64 r = 0;
         for (int i = len; i >= 1; i --) {

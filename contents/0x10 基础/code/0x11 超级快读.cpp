@@ -11,7 +11,7 @@ struct fastio {
     #define gc() (p1 == p2 && (p2 = (p1 = buf) + fread(buf, 1, N, stdin), p1 == p2) ? EOF : *p1 ++)
 
     char pbuf[N], *pp = pbuf;
-    void pc(const char &c) {
+    void pc(char c) {
         if (pp - pbuf == N) fwrite(pbuf, 1, N, stdout), pp = pbuf;
         *pp ++ = c;
     }

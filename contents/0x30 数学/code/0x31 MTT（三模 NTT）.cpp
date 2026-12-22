@@ -1,8 +1,8 @@
 template <const int mod>
 struct ntt {
-    inline void add(int &x, const int &y) { x += y; if (x >= mod) x -= mod; }
-    inline void dec(int &x, const int &y) { x -= y; if (x < 0) x += mod; }
-    inline void mul(int &x, const int &y) { x = 1ll * x * y % mod; }
+    inline void add(int &x, int y) { x += y; if (x >= mod) x -= mod; }
+    inline void dec(int &x, int y) { x -= y; if (x < 0) x += mod; }
+    inline void mul(int &x, int y) { x = 1ll * x * y % mod; }
 
     std::vector<int> roots{0, 1};
     void dft(std::vector<int> &a) {
