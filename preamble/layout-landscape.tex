@@ -13,10 +13,10 @@
 % 字号与段落
 \makeatletter
 \renewcommand\normalsize{%
-  \@setfontsize\normalsize{10pt}{14pt}%
+  \@setfontsize\normalsize{10pt}{14.5pt}%
   \abovedisplayskip=7pt plus 2pt minus 2pt
   \belowdisplayskip=7pt plus 2pt minus 2pt
-  \abovedisplayshortskip=3pt plus 1pt
+  \abovedisplayshortskip=4pt plus 1pt
   \belowdisplayshortskip=5pt plus 1pt minus 1pt
 }
 \renewcommand\small{\@setfontsize\small{9pt}{12pt}}
@@ -25,7 +25,7 @@
 \normalsize
 
 \input{preamble/shared/text.tex}
-\setlength{\parskip}{2pt plus 1pt minus 1pt}
+\setlength{\parskip}{3pt plus 1pt minus 1pt}
 % 窄栏含长行内公式时的应急伸展量；3em 时 Overfull 较多，取 6em。
 \setlength{\emergencystretch}{6em}
 \BookSetBoxSpacing{9pt}{1.5pt}
