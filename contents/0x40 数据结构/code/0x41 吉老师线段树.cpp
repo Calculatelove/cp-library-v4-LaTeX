@@ -1,8 +1,6 @@
 struct Info {
     int mx, md;
     int cnt;
-    Info() {}
-    Info(int mx, int md, int cnt) : mx(mx), md(md), cnt(cnt) {}
 
     friend Info operator + (Info l, Info r) {
         if (l.mx == r.mx) {

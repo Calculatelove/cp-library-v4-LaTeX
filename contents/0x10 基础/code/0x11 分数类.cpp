@@ -1,8 +1,7 @@
 // 分数类
 struct frac {
     i64 p, q;
-    frac() : p(0), q(1) {}
-    frac(i64 p, i64 q) : p(p), q(q) {} // 必要时，在此处规范化分数（保证 q>0 以及 p,q 最简）
+    frac(i64 _p = 0, i64 _q = 1) : p(_p), q(_q) {} // 必要时，在此处规范化分数（保证 q>0 以及 p,q 最简）
 
     frac operator + (frac rhs) const {
         return frac(p * rhs.q + rhs.p * q, q * rhs.q);

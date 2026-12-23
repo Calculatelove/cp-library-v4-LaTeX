@@ -1,9 +1,7 @@
 // 扩展中国剩余定理
 struct equ {
     i64 a, m; // {a, m} 表示方程 x = a (mod m)
-    equ() {}
-    equ(i64 a, i64 m) : a(a), m(m) {}
-
+    
     friend equ operator + (equ l, equ r) {
         auto [a1, m1] = l;
         auto [a2, m2] = r;
