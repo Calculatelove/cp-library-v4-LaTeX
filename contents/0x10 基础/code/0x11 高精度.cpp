@@ -1,120 +1,120 @@
 // 高精度
-struct bint {
-    static const int SIZE = 4000; // 位数上限需要根据实际问题调整
-    int len, num[SIZE];
+struct bint : public std::vector<int> {
+    bint(i64 x = 0) {
+        do {
+            push_back(x % 10), x /= 10;
+        } while (x);
+    }
+    bint(const std::string &s) {
+        for (int i = (int)s.size() - 1; i >= 0; i --) {
+            push_back(s[i] - '0');
+        }
+        norm();
+    }
 
-    explicit bint(int len = 1) : len(len) {
-        memset(num, 0, sizeof(num));
-    };
+    void norm() {
+        while (size() > 1 && !back()) {
+            pop_back();
+        }
+    }
 
+    bool operator == (const bint &b) const = default;
     auto operator <=> (const bint &b) const {
-        if (len ^ b.len) return len <=> b.len;
-        for (int i = len; i >= 1; i --)
-            if (num[i] ^ b.num[i]) return num[i] <=> b.num[i];
+        const auto &a = *this;
+        if (a.size() != b.size()) return a.size() <=> b.size();
+        for (int i = (int)a.size() - 1; i >= 0; i --)
+            if (a[i] != b[i]) return a[i] <=> b[i];
         return std::strong_ordering::equal;
     }
-    auto operator == (const bint &b) const {
-        if (len ^ b.len) return false;
-        for (int i = len; i >= 1; i --)
-            if (num[i] ^ b.num[i]) return false;
-        return true;
-    }
 
-    // 高精度加法
+    // 高精 + 高精
     bint operator + (const bint &b) const {
-        bint c(std::max(len, b.len));
-        for (int i = 1; i <= c.len; i ++) c.num[i] = num[i] + b.num[i];
-        for (int i = 1; i <= c.len; i ++)
-            if (c.num[i] >= 10) c.num[i + 1] ++, c.num[i] -= 10;
-        while (c.num[c.len + 1]) {
-            c.len ++;
-            if (c.num[c.len] >= 10) c.num[c.len + 1] ++, c.num[c.len] -= 10;
-        }
+        bint c = *this;
+        c.resize(std::max(size(), b.size()) + 1);
+        for (int i = 0; i < b.size(); i ++) c[i] += b[i];
+        for (int i = 0; i + 1 < c.size(); i ++)
+            if (c[i] >= 10) c[i] -= 10, c[i + 1] ++;
+        c.norm();
         return c;
     }
-    // 高精度减法
+    // 高精 - 高精
     bint operator - (const bint &b) const {
-        bint c(len);
-        for (int i = 1; i <= c.len; i ++) c.num[i] = num[i] - b.num[i];
-        for (int i = 1; i <= c.len; i ++)
-            if (c.num[i] < 0) c.num[i + 1] --, c.num[i] += 10;
-        while (c.len > 1 && !c.num[c.len]) c.len --;
+        bint c = *this;
+        for (int i = 0; i < b.size(); i ++) c[i] -= b[i];
+        for (int i = 0; i + 1 < c.size(); i ++)
+            if (c[i] < 0) c[i] += 10, c[i + 1] --;
+        c.norm();
         return c;
     }
 
-    // 高精度乘以低精度
-    bint operator * (int b) const {
-        bint c(len);
+    // 高精 * 低精
+    bint operator * (i64 b) const {
+        bint c = *this;
         i64 x = 0;
-        for (int i = 1; i <= len; i ++) {
-            x += 1ll * num[i] * b;
-            c.num[i] = x % 10, x /= 10;
+        for (int i = 0; i < size(); i ++) {
+            x += 1ll * c[i] * b;
+            c[i] = x % 10, x /= 10;
         }
         while (x) {
-            c.len ++;
-            c.num[c.len] = x % 10, x /= 10;
+            c.push_back(x % 10), x /= 10;
         }
-        while (c.len > 1 && !c.num[c.len]) c.len --;
+        c.norm();
         return c;
     }
-    // 高精度乘以高精度
+    // 高精 * 高精
     bint operator * (const bint &b) const {
-        bint c(len + b.len);
-        for (int i = 1; i <= len; i ++) {
-            for (int j = 1; j <= b.len; j ++) {
-                c.num[i + j - 1] += num[i] * b.num[j];
+        const auto &a = *this;
+        bint c;
+        c.resize(a.size() + b.size());
+        for (int i = 0; i < a.size(); i ++) {
+            for (int j = 0; j < b.size(); j ++) {
+                c[i + j] += a[i] * b[j];
             }
         }
-        for (int i = 1; i <= c.len; i ++) {
-            c.num[i + 1] += c.num[i] / 10;
-            c.num[i] %= 10;
+        for (int i = 0; i + 1 < c.size(); i ++) {
+            c[i + 1] += c[i] / 10;
+            c[i] %= 10;
         }
-        while (c.len > 1 && !c.num[c.len]) c.len --;
+        c.norm();
         return c;
     }
 
-    // 高精度除以低精度（带余除法）
-    std::pair<bint, int> divmod(int b) const {
-        bint c(len);
+    // 高精 / 低精（带余除法）
+    std::pair<bint, i64> divmod(i64 b) const {
+        bint c = *this;
         i64 r = 0;
-        for (int i = len; i >= 1; i --) {
-            c.num[i] = (r * 10 + num[i]) / b;
-            r = (r * 10 + num[i]) % b;
+        for (int i = (int)size() - 1; i >= 0; i --) {
+            r = r * 10 + c[i];
+            c[i] = r / b, r %= b;
         }
-        while (c.len > 1 && !c.num[c.len]) c.len --;
+        c.norm();
         return {c, r};
     }
-    // 高精度除以高精度（带余除法）
+    // 高精 / 高精（带余除法）
     std::pair<bint, bint> divmod(const bint &b) const {
-        if (*this < b) return {bint(), *this};
-        bint c(len - b.len + 1);
-        bint r = *this;
-        for (int i = c.len; i >= 1; i --) {
-            bint tmp(b.len + i - 1);
-            for (int j = 1; j <= b.len; j ++) {
-                tmp.num[j + i - 1] = b.num[j];
-            }
-            while (tmp <= r) {
-                r = r - tmp, c.num[i] ++;
+        const auto &a = *this;
+        if (a < b) return {0, a};
+        bint c, r;
+        c.resize(a.size() - b.size() + 1);
+        r.assign(a.begin() + c.size(), a.end());
+        for (int i = (int)c.size() - 1; i >= 0; i --) {
+            r.insert(r.begin(), a[i]), r.norm();
+            while (r >= b) {
+                r = r - b, c[i] ++;
             }
         }
-        while (c.len > 1 && !c.num[c.len]) c.len --;
+        c.norm();
         return {c, r};
     }
 
-    friend std::istream &operator >> (std::istream &is, bint &b) { // 默认没有前导 0
+    friend std::istream &operator >> (std::istream &is, bint &b) {
         std::string s;
-        is >> s;
-        b.len = s.length();
-        memset(b.num, 0, sizeof(b.num));
-        for (int i = 0; i < b.len; i ++) {
-            b.num[b.len - i] = s[i] - '0';
-        }
+        if (is >> s) b = bint(s);
         return is;
     }
     friend std::ostream &operator << (std::ostream &os, const bint &b) {
-        for (int i = b.len; i >= 1; i --) {
-            os << b.num[i];
+        for (int i = (int)b.size() - 1; i >= 0; i --) {
+            os << b[i];
         }
         return os;
     }
