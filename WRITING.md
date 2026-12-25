@@ -10,7 +10,8 @@
 
 ## 章节文件
 
-- 一章一个文件：`contents/0xP0 类名/0xPQ 类名 主题.tex`，只写正文。
+- 每个编号对应一个文件 `contents/0xP0 类名/0xPQ 类名 主题.tex`，只写正文。
+- 通常每个文件只有一个一级标题。`0x34` 在同一文件中按质数、约数、取整、同余分为四章，标签依次为 `sec:0x34a` 至 `sec:0x34d`。
 - 新增章节时同时加入 `main-portrait.tex` 与 `main-landscape.tex`。
 
 ## 标题
@@ -86,9 +87,11 @@
 ### 组织
 
 - `code/` 中是笔记片段，直接使用缺省源、`0x11 取模.cpp` 定义与 `N`、`n`、`a[]` 等外部变量，不为了能单独编译而修改。
-- trie、自动机、可持久化结构等节点池写成 `namespace`：静态数组 `t[]` 配 `nodeCount`、`newnode()`、`init()`；`newnode()` 逐字段清零，根编号注在 `init()` 里（`// 根节点为 1`）。
-- 带预处理的工具写成 struct，含 `X() {}` 与 `X(参数) { init(参数); }`，需要时紧跟全局实例（`} bc;`）；数学对象（`poly`、`frac`、`point`）重载运算符。
-- 字符串算法多写 `auto f(const auto &s)` 返回 `std::vector`；数学函数 `std::vector` 按值传，原地变换（如 `dft`）用引用。
+- trie、自动机、可持久化结构等节点池写成 `namespace`，静态数组 `t[]` 配 `nodeCount`、`newnode()`、`init()`。`newnode()` 按字段含义初始化，根编号固定时在 `init()` 里注明（`// 根节点为 1`）。
+- 只需按成员顺序赋初值的 `struct` 用聚合初始化，如 `Func(0, inf)`，省去手写构造函数。需要默认值时可用一个带默认参数的构造函数，如 `frac(i64 _p = 0, i64 _q = 1) : p(_p), q(_q) {}`。
+- 带预处理的工具写成 `struct`，含 `X() {}` 与 `X(参数) { init(参数); }`，需要时紧跟全局实例（`} bc;`）。数学对象（`poly`、`frac`、`point`）重载运算符。
+- `int`、`i64` 等作为输入时按值传，原地修改时用引用，如 `add(int &x, int y)`。大对象只读时用 `const` 引用。`conv` 需要修改副本，`std::vector` 按值传，`dft` 原地变换则按引用传。
+- 字符串算法多写 `auto f(const auto &s)` 返回 `std::vector`。
 
 ### 命名
 
