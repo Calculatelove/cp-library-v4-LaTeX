@@ -594,9 +594,9 @@ A^k(x) = \left(\frac{A(x)}{x^iv}\right)^k x^{ik}v^k
 在一般情况下 $P > m$，所以 $f^P(x) \equiv f(x^P) \equiv [x^0]f(x) \pmod{x^m}$，由于我们进行了一系列操作使得 $[x^0]f(x) = 1$，\textbf{所以 $f^P(x) \equiv 1 \pmod{x^m}$}。于是：
 
 \begin{itemize}
-    \item \textbf{多项式 ln/exp 部分}：$k$ 需要对 $P$ 取模。
-    \item \textbf{$v^k$ 部分}：$k$ 需要对 $\varphi(P) = P - 1$ 取模（因为是数值计算）。
-    \item \textbf{$x^{ik}$ 部分}：用原始的 $k$ 判断，当 $i > 0$ 且 $k \geq m$ 时答案必定为 $0$。
+    \item 多项式 ln/exp 部分：$k$ 需要对 $P$ 取模。
+    \item $v^k$ 部分：$k$ 需要对 $\varphi(P) = P - 1$ 取模（因为是数值计算）。
+    \item $x^{ik}$ 部分：用原始的 $k$ 判断，当 $i > 0$ 且 $k \geq m$ 时答案必定为 $0$。
 \end{itemize}
 \end{quoteblock}
 
