@@ -801,14 +801,16 @@ P(x)Q(-x) = C_{\mathrm{even}}(x^2) + xC_{\mathrm{odd}}(x^2)
 
 由于右式第一项只影响偶次项，右式第二项只影响奇次项。于是我们只需要根据 $n$ 的奇偶递归到其中一边即可。
 
-当 $n$ 为偶数时
-\[
-[x^n]\frac{P(x)}{Q(x)} = [x^\frac{n}{2}]\frac{C_{\mathrm{even}}(x)}{U(x)}
-\]
-当 $n$ 为奇数时
-\[
-[x^n]\frac{P(x)}{Q(x)} = [x^{\frac{n - 1}{2}}]\frac{C_{\mathrm{odd}}(x)}{U(x)}
-\]
+\begin{itemize}
+    \item 当 $n$ 为偶数时
+    \[
+    [x^n]\frac{P(x)}{Q(x)} = [x^\frac{n}{2}]\frac{C_{\mathrm{even}}(x)}{U(x)}
+    \]
+    \item 当 $n$ 为奇数时
+    \[
+    [x^n]\frac{P(x)}{Q(x)} = [x^{\frac{n - 1}{2}}]\frac{C_{\mathrm{odd}}(x)}{U(x)}
+    \]
+\end{itemize}
 
 递归到 $n = 0$ 时，有 $[x^0]\frac{f(x)}{g(x)} = \frac{f_0}{g_0}$。
 
