@@ -98,7 +98,9 @@ Random Primes (\texttt{1e9}, \texttt{1e18})\\
 
 \subsubsection{xorshift}
 
-不适合直接作为哈希值进行结合。
+\begin{itemize}
+    \item 不适合直接作为哈希值进行结合。
+\end{itemize}
 
 \InputCode{0x11 xorshift.cpp}
 
@@ -150,7 +152,9 @@ ulimit -s 1048576 # 单位 KB
 
 \subsubsection{Linux 对拍脚本}
 
-需要 \texttt{chmod +x cmp.sh}，然后才能 \texttt{./cmp.sh}。
+\begin{itemize}
+    \item 需要 \texttt{chmod +x cmp.sh}，然后才能 \texttt{./cmp.sh}（或者直接 \texttt{bash cmp.sh}）。
+\end{itemize}
 
 \begin{minted}{bash}
 while true; do
@@ -214,7 +218,9 @@ int main() {
 
 \subsubsection{i128}
 
-重载了 \texttt{\_\_int128} 的标准输入输出流。
+\begin{itemize}
+    \item 重载了 \texttt{\_\_int128} 的标准输入输出流。
+\end{itemize}
 
 \InputCode{0x11 i128.cpp}
 

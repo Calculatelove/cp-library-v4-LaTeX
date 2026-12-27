@@ -189,8 +189,7 @@ for (int j = 1; j <= primeCount; j ++) {
 
 \begin{itemize}
     \item 若 $1 < d < n$，则我们已经找到了一个非平凡因数，直接返回 $d$。
-    \item 若 $d = n$，则说明我们已经完整地跑完了一个环，继续在环上跑也没有意义。\newline{}
-    此时我们应该换个映射，或者换一个初始值继续做。
+    \item 若 $d = n$，则说明我们已经完整地跑完了一个环，继续在环上跑也没有意义。此时我们应该换个映射，或者换一个初始值继续做。
 \end{itemize}
 
 \textbf{进一步，我们想要降低求解 $\gcd$ 的次数}。注意到，如果 $\gcd(a, n) > 1$，则对于任意正整数 $b$ 均有 $\gcd(ab \bmod n, n) = \gcd(ab, n) > 1$。
@@ -1273,8 +1272,10 @@ g^{\frac{\varphi(m)}{p}} \not\equiv 1 \pmod m
 \Highlight{离散对数的简单性质}：
 
 \begin{itemize}
-    \item $\mathrm{ind}_g(ab) \equiv \mathrm{ind}_g(a) + \mathrm{ind}_g(b) \pmod{\varphi(m)}$。\newline{}
-    说明离散对数可以将“模 $m$ 意义下乘法”转换成“模 $\varphi(m)$ 意义下加法”。
+    \item $\mathrm{ind}_g(ab) \equiv \mathrm{ind}_g(a) + \mathrm{ind}_g(b) \pmod{\varphi(m)}$。
+    \begin{itemize}
+        \item 说明离散对数可以将“模 $m$ 意义下乘法”转换成“模 $\varphi(m)$ 意义下加法”。
+    \end{itemize}
     \item $\mathrm{ind}_g(a^k) \equiv k\operatorname{ind}_g(a) \pmod{\varphi(m)}$。
     \item $\mathrm{ind}_{g_1}(a) \equiv \operatorname{ind}_{g_2}(a) \operatorname{ind}_{g_1}(g_2) \pmod{\varphi(m)}$。其中 $g_1, g_2$ 均为 $m$ 的原根。
 \end{itemize}
