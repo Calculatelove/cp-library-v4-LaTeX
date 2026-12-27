@@ -27,7 +27,6 @@ struct bint : public std::vector<int> {
         return std::strong_ordering::equal;
     }
 
-    // 高精 + 高精
     bint operator + (const bint &b) const {
         bint c = *this;
         c.resize(std::max(size(), b.size()) + 1);
@@ -37,7 +36,6 @@ struct bint : public std::vector<int> {
         c.norm();
         return c;
     }
-    // 高精 - 高精
     bint operator - (const bint &b) const {
         bint c = *this;
         for (int i = 0; i < b.size(); i ++) c[i] -= b[i];
@@ -47,7 +45,6 @@ struct bint : public std::vector<int> {
         return c;
     }
 
-    // 高精 * 低精
     bint operator * (i64 b) const {
         bint c = *this;
         i64 x = 0;
@@ -61,7 +58,6 @@ struct bint : public std::vector<int> {
         c.norm();
         return c;
     }
-    // 高精 * 高精
     bint operator * (const bint &b) const {
         const auto &a = *this;
         bint c;
@@ -79,7 +75,6 @@ struct bint : public std::vector<int> {
         return c;
     }
 
-    // 高精 / 低精（带余除法）
     friend std::pair<bint, i64> divmod(bint a, i64 b) {
         i64 r = 0;
         for (int i = (int)a.size() - 1; i >= 0; i --) {
@@ -89,7 +84,6 @@ struct bint : public std::vector<int> {
         a.norm();
         return {a, r};
     }
-    // 高精 / 高精（带余除法）
     friend std::pair<bint, bint> divmod(const bint &a, const bint &b) {
         if (a < b) return {0, a};
         bint c, r;

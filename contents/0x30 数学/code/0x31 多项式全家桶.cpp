@@ -31,12 +31,11 @@ void idft(std::vector<int> &a) {
     }
 }
 
-// 多项式全家桶（2026-12-23）
+// 多项式全家桶（2026-12-27）
 struct poly : public std::vector<int> {
     using std::vector<int>::vector;
     explicit poly(const std::vector<int> &a) : std::vector<int>(a) {}
 
-    // 多项式乘法
     friend poly operator * (poly a, poly b) {
         int tot = a.size() + b.size() - 1;
         if (tot < 128) {
@@ -60,7 +59,6 @@ struct poly : public std::vector<int> {
         return a;
     }
 
-    // 多项式乘法（暴力）
     friend poly mul_bf(poly a, poly b) {
         poly c(a.size() + b.size() - 1);
         for (int i = 0; i < a.size(); i ++) {
@@ -70,7 +68,6 @@ struct poly : public std::vector<int> {
         }
         return c;
     }
-    // 多项式除法（暴力）
     friend poly div_bf(poly a, poly b) {
         int t = 0;
         while (t < b.size() && b[t] == 0) t ++;
