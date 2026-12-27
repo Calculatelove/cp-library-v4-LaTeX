@@ -16,7 +16,6 @@ struct fastio {
         *pp ++ = c;
     }
 
-    // 读入一个整数（无需在意类型）
     template <class T>
     void read(T &x) {
         char s;
@@ -26,7 +25,6 @@ struct fastio {
         while (s = gc(), s >= '0' && s <= '9') x = x * 10 + s - '0';
         if (opt) x = -x;
     }
-    // 读入一个字符串
     void readString(std::string &x) {
         char s;
         while (s = gc(), std::isspace(s));
@@ -34,7 +32,6 @@ struct fastio {
         while (s = gc(), !std::isspace(s)) x += s;
     }
 
-    // 输出一个整数（无需在意类型）
     template <class T>
     void print(T x) {
         int top = 0; static int stk[40];
@@ -44,11 +41,9 @@ struct fastio {
         } while (x);
         while (top) pc(stk[top --] + '0');
     }
-    // 输出一个字符串（char 数组类型）
     void puts(const char *s) {
         while (*s) pc(*s), s ++;
     }
-    // 输出一个字符串（std::string 类型）
     void puts(const std::string &s) {
         for (char ch : s) pc(ch);
     }
