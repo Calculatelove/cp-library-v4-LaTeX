@@ -1,4 +1,3 @@
-// 读入一个整数（无需在意类型）
 template <class T>
 inline void read(T &x) {
     char s;
