@@ -263,7 +263,8 @@ W, B + W, B^2 + W, \dots, B^k + W
     \item 最后一块 $w_k$：是原串最长的 Lyndon 后缀，也是原串字典序最小的非空后缀。
 \end{itemize}
 
-\Highlight{Lyndon 分解（duval）}：维护三个指针 $i, j, k$，将字符串分成三个部分：
+\Highlight{Lyndon 分解（duval）}：维护三个指针 $i, j, k$，将字符串分成三个部分
+
 \begin{itemize}
     \item $s[1 : i - 1]$：这部分的 Lyndon 分解已完成。
     \item $s[i : j - 1]$：这部分可以被表示为 $w^c + v$，其中 $w$ 是一个 Lyndon 串，$v$ 是 $w$ 的可空真前缀。
@@ -273,6 +274,7 @@ W, B + W, B^2 + W, \dots, B^k + W
 其中 $k = j - |w|$，那么 $s_k$ 表示继续循环下去时，位置 $j$ 应当出现的字符。
 
 接下来有三种情况：
+
 \begin{itemize}
     \item $s_k = s_j$：可以将 $w$ 继续循环下去，令 $k \gets k + 1$，$j \gets j + 1$。
     \item $s_k < s_j$：此时 $w^c + v + s_j$ 本身是一个 Lyndon 串，将其作为新的 $w$，令 $k \gets i$，$j \gets j + 1$。

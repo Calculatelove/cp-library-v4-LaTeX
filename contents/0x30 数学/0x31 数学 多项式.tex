@@ -40,7 +40,7 @@ f(x) = \sum\limits_{i = 1}^{n + 1} y_i \prod\limits_{j \neq i} \frac{x - x_j}{x_
 f(x) = \sum\limits_{i = 1}^{n + 1}y_i \prod\limits_{j \neq i}\frac{x - j}{i - j}
 \]
 
-现在考虑给定一个自变量 $x$，求出因变量 $f(x)$。考虑右边的乘积项怎么求
+现在考虑给定一个自变量 $x$，求出因变量 $f(x)$。考虑右边的乘积项怎么求：
 
 \begin{itemize}
     \item 分子：记 $\mathrm{pre}_i = \prod_{1 \leq j \leq i} (x - j)$，$\mathrm{suf}_i = \prod_{i \leq j \leq n + 1} (x - j)$，则分子为 $\mathrm{pre}_{i - 1} \times \mathrm{suf}_{i + 1}$。
@@ -67,6 +67,7 @@ f(x) = \sum\limits_{i = 1}^{n + 1}y_i \frac{\mathrm{pre}_{i - 1} \times \mathrm{
 \Highlight{单位根}：$n$ 次单位根，即为 $x^n = 1$ 的所有复数解。共 $n$ 个，依次表示为 $\omega_n^0, \omega_n^1, \omega_n^2, \dots, \omega_n^{n - 1}$，在单位圆上的辐角分别为 $0, \frac{2\pi}{n}, \frac{4\pi}{n}, \dots, \frac{2(n - 1)\pi}{n}$。由欧拉公式 $\omega_n^1 = e^{\frac{2\pi i}{n}} = \cos(\frac{2\pi}{n}) + i \sin(\frac{2\pi}{n})$。
 
 \Highlight{单位根的简单性质}：
+
 \begin{itemize}
     \item $\omega_n^i \times \omega_n^j = \omega_n^{i + j}$，$\left(\omega_n^i\right)^j = \omega_n^{ij}$。
     \item $\omega_{2n}^{2k} = \omega_n^k$
@@ -122,6 +123,7 @@ g_k = \sum\limits_{i = 0}^{n - 1}a_i \left( \omega_n^k \right)^i \iff a_k = \fra
 \Highlight{蝶形运算（FFT 倍增实现）}：
 
 自底向上合并，对于当前长度为 $n$ 的块，已知左右两块分别存放 $F_L, F_R$ 的 $n / 2$ 个点值。
+
 \begin{itemize}
     \item 更新前：$F_L(\omega_{n / 2}^k)$ 储存在数组下标为 $k$ 的位置，$F_R(\omega_{n / 2}^k)$ 储存在数组下标为 $k + n / 2$ 的位置。
     \item 更新后：$F(\omega_n^k)$ 储存在数组下标为 $k$ 的位置，$F(\omega_n^{k + n / 2})$ 储存在数组下标为 $k + n / 2$ 的位置。
@@ -154,6 +156,7 @@ g_k = \sum\limits_{i = 0}^{n - 1}a_i \left( \omega_n^k \right)^i \iff a_k = \fra
 对于一个质数 $m$，考虑 $m$ 的一个原根 $g$。此时 $g$ 的阶为 $m - 1$，显然原根 $g$ 不能直接代替 $n$ 阶单位根。
 
 考虑 $g$ 的若干次幂。$g^k$ 的阶为 $\frac{m - 1}{\gcd(m - 1, k)}$。\textbf{于是当 $n \mid (m - 1)$ 时，可以构造 $g^{\frac{m - 1}{n}}$ 的阶恰好等于 $n$}。尝试使用 $g^{\frac{m - 1}{n}}$ 代替 $n$ 阶单位根：
+
 \begin{itemize}
     \item 性质 1, 2 的证明显然。
     \item 性质 3 相当于是要证明 $g^{\frac{m - 1}{2}} \equiv -1 \pmod m$，可以使用二次剩余中的欧拉判别法来证明（原根必定不是二次剩余）。
@@ -479,7 +482,7 @@ By the way：注意到 $\sqrt{A(x)} = e^{\frac{1}{2}\ln A(x)}$，若 $[x^0]A(x) 
 
 \subsubsection{多项式带余除法}
 
-\Highlight{多项式带余除法}：给出一个 $n$ 次多项式 $A(x)$ 和一个 $m$ 次多项式 $B(x)$，求出多项式 $Q(x), R(x)$ 满足：
+\Highlight{多项式带余除法}：给出一个 $n$ 次多项式 $A(x)$ 和一个 $m$ 次多项式 $B(x)$，求出多项式 $Q(x), R(x)$ 满足
 
 \begin{itemize}
     \item $Q(x)$ 的次数为 $n - m$，$R(x)$ 的次数 $<m$。
@@ -589,6 +592,7 @@ A^k(x) = \left(\frac{A(x)}{x^iv}\right)^k x^{ik}v^k
 由 $(a + b)^P \equiv a^P + b^P \pmod P$ 以及费马小定理可得 $f^P(x) \equiv f(x^P) \pmod P$。
 
 在一般情况下 $P > m$，所以 $f^P(x) \equiv f(x^P) \equiv [x^0]f(x) \pmod{x^m}$，由于我们进行了一系列操作使得 $[x^0]f(x) = 1$，\textbf{所以 $f^P(x) \equiv 1 \pmod{x^m}$}。于是：
+
 \begin{itemize}
     \item \textbf{多项式 ln/exp 部分}：$k$ 需要对 $P$ 取模。
     \item \textbf{$v^k$ 部分}：$k$ 需要对 $\varphi(P) = P - 1$ 取模（因为是数值计算）。

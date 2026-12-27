@@ -185,7 +185,7 @@ for (int j = 1; j <= primeCount; j ++) {
 
 我们发现，\textbf{若 $x \equiv y \pmod p$，必有 $f(x) \equiv f(y) \pmod p$}。由此可得\textbf{在模 $p$ 的环上，只要某个相距 $d$ 步的点对满足条件，则所有相距 $d$ 步的点对均满足条件}。所以我们每次最好要检查不同的距离。
 
-\textbf{Brent 倍增迭代}：初始有两个点 $a, b$，在第 $k$ 轮，$a$ 原地不动，$b$ 不断地向前共计 $2^k$ 步，最后再让 $a$ 直接跳到 $b$ 的位置。$b$ 的每一步移动，我们都计算 $d = \gcd(|a - b|, n)$，当第一次出现 $d > 1$ 时
+\textbf{Brent 倍增迭代}：初始有两个点 $a, b$，在第 $k$ 轮，$a$ 原地不动，$b$ 不断地向前共计 $2^k$ 步，最后再让 $a$ 直接跳到 $b$ 的位置。$b$ 的每一步移动，我们都计算 $d = \gcd(|a - b|, n)$，当第一次出现 $d > 1$ 时：
 
 \begin{itemize}
     \item 若 $1 < d < n$，则我们已经找到了一个非平凡因数，直接返回 $d$。
@@ -716,7 +716,7 @@ for (int x = 1, nx; x <= h; x = nx + 1) {
 
 具体地，记 $\mathrm{low}_i$ 表示：设 $i$ 的最小质因子为 $p_1$，其次数为 $c_1$，则 $\mathrm{low}_i = p_1^{c_1}$。
 
-在线性筛的过程中，额外进行如下的维护
+在线性筛的过程中，额外进行如下的维护：
 
 \begin{itemize}
     \item 维护 $\mathrm{low}_i$ 数组。
@@ -1165,7 +1165,6 @@ x \equiv a' \pmod{m'}
     \[
     \mathrm{ord}_m(a^k) = \frac{\mathrm{ord}_m(a)}{\gcd(\mathrm{ord}_m(a), k)}
     \]
-
 \end{itemize}
 
 简单推导：$\mathrm{ord}_m(a^k) = \frac{\operatorname{lcm}(\mathrm{ord}_m(a), k)}{k}$。
