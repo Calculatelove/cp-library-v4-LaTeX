@@ -80,19 +80,17 @@ struct bint : public std::vector<int> {
     }
 
     // 高精 / 低精（带余除法）
-    std::pair<bint, i64> divmod(i64 b) const {
-        bint c = *this;
+    friend std::pair<bint, i64> divmod(bint a, i64 b) {
         i64 r = 0;
-        for (int i = (int)size() - 1; i >= 0; i --) {
-            r = r * 10 + c[i];
-            c[i] = r / b, r %= b;
+        for (int i = (int)a.size() - 1; i >= 0; i --) {
+            r = r * 10 + a[i];
+            a[i] = r / b, r %= b;
         }
-        c.norm();
-        return {c, r};
+        a.norm();
+        return {a, r};
     }
     // 高精 / 高精（带余除法）
-    std::pair<bint, bint> divmod(const bint &b) const {
-        const auto &a = *this;
+    friend std::pair<bint, bint> divmod(const bint &a, const bint &b) {
         if (a < b) return {0, a};
         bint c, r;
         c.resize(a.size() - b.size() + 1);
