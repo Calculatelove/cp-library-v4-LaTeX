@@ -1,8 +1,9 @@
 // 二维点
 struct point {
     i64 x, y;
-    point() {}
-    point(i64 x, i64 y) : x(x), y(y) {}
+    bool quad() const {
+        return x < 0 || (x == 0 && y > 0);
+    }
 };
 
 point operator + (point a, point b) {
